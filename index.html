@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EnakVPN · The gaming VPN that takes the hit for you</title>
+<meta name="description" content="EnakVPN hides your home IP behind DDoS-guarded gaming servers in London, Canada and Sydney. One tap to connect, console hotspot, kill switch, live attack logs. From $2.99.">
+<meta property="og:title" content="EnakVPN · The gaming VPN that takes the hit for you">
+<meta property="og:description" content="Hide your IP behind guarded servers in London, Canada and Sydney. Attacks hit us, not you.">
+<meta property="og:image" content="assets/icon.png">
+<meta name="theme-color" content="#07080d">
+<link rel="icon" href="assets/icon.png">
+<style>
+:root{
+  --bg:#07080d; --bg2:#0b0d15; --card:#10131d; --card2:#151926; --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.12);
+  --text:#e9ebf3; --muted:#9aa1b6; --dim:#6b7188;
+  --violet:#7c5cff; --blue:#6f8cff; --cyan:#37d6ff; --red:#ed4245; --green:#57f287; --amber:#faa61a;
+  --grad:linear-gradient(135deg,#7c5cff 0%,#6f8cff 45%,#37d6ff 100%);
+  --radius:18px; --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+.eyebrow::before{content:"";width:18px;height:2px;background:var(--grad);border-radius:2px}
+h1,h2,h3{line-height:1.12;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4.2vw,48px);margin:14px 0 16px}
+.lead{color:var(--muted);font-size:18px;max-width:640px}
+section{padding:110px 0;position:relative}
+.center{text-align:center}.center .lead{margin:0 auto}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:12px;font-weight:600;font-size:15px;transition:transform .2s,box-shadow .2s,background .2s;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 30px -8px rgba(124,92,255,.65)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 40px -10px rgba(111,140,255,.8)}
+.btn-ghost{background:rgba(255,255,255,.04);border-color:var(--line2)}
+.btn-ghost:hover{background:rgba(255,255,255,.08);transform:translateY(-2px)}
+.btn svg{width:18px;height:18px}
+
+/* Nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(7,8,13,.78);backdrop-filter:blur(14px);border-color:var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.01em}
+.logo img{width:30px;height:30px}
+.links{display:flex;gap:28px;font-size:15px;color:var(--muted)}
+.links a:hover{color:var(--text)}
+.nav-cta{padding:10px 18px;font-size:14px}
+.burger{display:none;background:none;border:0;color:var(--text);cursor:pointer}
+@media(max-width:920px){.links{display:none}.links.open{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:rgba(7,8,13,.97);padding:20px 24px;border-bottom:1px solid var(--line);gap:18px}.burger{display:block}.nav-cta{display:none}}
+
+/* Hero */
+.hero{padding:150px 0 90px;overflow:hidden;position:relative}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:900px;background:radial-gradient(600px 380px at 25% 30%,rgba(124,92,255,.28),transparent 70%),radial-gradient(520px 340px at 80% 20%,rgba(55,214,255,.16),transparent 70%);pointer-events:none}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%);pointer-events:none;opacity:.55}
+.hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;position:relative}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border:1px solid var(--line2);border-radius:999px;background:rgba(255,255,255,.03);font-size:14px;color:var(--muted)}
+.pill b{background:rgba(87,242,135,.14);color:var(--green);padding:3px 9px;border-radius:999px;font-size:12px;display:inline-flex;align-items:center;gap:6px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(87,242,135,.6);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(87,242,135,.55)}80%,100%{box-shadow:0 0 0 9px rgba(87,242,135,0)}}
+.hero h1{font-size:clamp(40px,6vw,72px);margin:22px 0 20px;font-weight:800}
+.hero .lead{font-size:19px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin:34px 0 26px}
+.trust{display:flex;gap:22px;flex-wrap:wrap;color:var(--dim);font-size:14px}
+.trust span{display:flex;align-items:center;gap:7px}
+.trust svg{width:16px;height:16px;color:var(--green)}
+@media(max-width:980px){.hero-in{grid-template-columns:1fr}.hero{padding-top:120px}}
+
+/* App mockup */
+.device{position:relative;background:linear-gradient(180deg,#121522,#0c0e17);border:1px solid var(--line2);border-radius:26px;padding:22px;box-shadow:0 40px 120px -30px rgba(124,92,255,.45),0 0 0 1px rgba(255,255,255,.02) inset;transform:perspective(1400px) rotateY(-8deg) rotateX(3deg);transition:transform .6s}
+.device:hover{transform:perspective(1400px) rotateY(0) rotateX(0)}
+.dev-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.dev-top .logo{font-size:15px}.dev-top .logo img{width:22px;height:22px}
+.winbtns{display:flex;gap:7px}.winbtns i{width:11px;height:11px;border-radius:50%;background:#2a2f40}
+.dev-body{display:grid;grid-template-columns:200px 1fr;gap:18px}
+.shield-zone{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 10px}
+.shield{position:relative;width:118px;height:118px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,rgba(124,92,255,.35),rgba(124,92,255,.05) 70%);cursor:pointer}
+.shield::before,.shield::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(124,92,255,.5);animation:ring 2.6s infinite}
+.shield::after{animation-delay:1.3s}
+@keyframes ring{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.shield img{width:64px;height:64px;filter:drop-shadow(0 6px 18px rgba(124,92,255,.6))}
+.shield.off::before,.shield.off::after{animation:none;opacity:0}
+.shield.off{background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.08),transparent 70%)}
+.shield.off img{filter:grayscale(1) brightness(.7)}
+.state{margin-top:16px;font-weight:700;font-size:15px;color:var(--green);display:flex;gap:7px;align-items:center}
+.state.off{color:var(--muted)}
+.sub{font-size:12.5px;color:var(--dim);margin-top:3px;text-align:center}
+.dev-side{display:flex;flex-direction:column;gap:12px}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.mini h4{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:8px;font-weight:600}
+.locs{display:flex;gap:6px}
+.locs button{flex:1;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--muted);padding:7px 4px;border-radius:9px;font:600 12.5px inherit;cursor:pointer;transition:.2s}
+.locs button.on{background:rgba(124,92,255,.18);border-color:rgba(124,92,255,.6);color:#fff}
+.chart-box{position:relative}
+.chart-box canvas{width:100%;height:118px;display:block}
+.chart-legend{display:flex;gap:12px;font-size:11.5px;color:var(--muted);margin-top:6px}
+.chart-legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.demo-tag{position:absolute;top:-2px;right:0;font-size:10.5px;color:var(--dim);border:1px solid var(--line);padding:1px 7px;border-radius:99px}
+.toggles{display:flex;flex-direction:column;gap:8px}
+.tg{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+.sw{width:34px;height:19px;border-radius:99px;background:var(--violet);position:relative}
+.sw::after{content:"";position:absolute;top:2px;right:2px;width:15px;height:15px;border-radius:50%;background:#fff}
+.float-badge{position:absolute;background:rgba(16,19,29,.92);border:1px solid var(--line2);backdrop-filter:blur(10px);border-radius:14px;padding:10px 14px;font-size:13px;display:flex;gap:10px;align-items:center;box-shadow:0 18px 40px -14px rgba(0,0,0,.7);animation:bob 5s ease-in-out infinite}
+.float-badge b{display:block;font-size:14px}
+.float-badge small{color:var(--dim)}
+.fb1{left:-34px;bottom:46px}.fb2{right:-26px;top:-22px;animation-delay:1.5s}
+.ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none}
+.ico svg{width:18px;height:18px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media(max-width:560px){.dev-body{grid-template-columns:1fr}.fb1,.fb2{display:none}.device{transform:none}}
+
+/* Stats */
+.stats{padding:0 0 30px}
+.stats-in{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,rgba(255,255,255,.025),transparent);overflow:hidden}
+.stat{padding:30px 26px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat .n{font-size:clamp(30px,3.6vw,42px);font-weight:800;letter-spacing:-.02em}
+.stat .l{color:var(--muted);font-size:14.5px;margin-top:4px}
+@media(max-width:820px){.stats-in{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+/* Problem / how */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+@media(max-width:920px){.split{grid-template-columns:1fr}}
+.flow{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+.flow-row{display:flex;align-items:center;gap:14px;margin:6px 0}
+.node{flex:none;width:118px;text-align:center;padding:14px 8px;border-radius:14px;border:1px solid var(--line2);background:var(--card2);font-size:13px;font-weight:600}
+.node small{display:block;color:var(--dim);font-weight:500;font-size:11.5px;margin-top:2px}
+.node.you{border-color:rgba(87,242,135,.45)}.node.att{border-color:rgba(237,66,69,.5)}.node.guard{border-color:rgba(124,92,255,.6);background:rgba(124,92,255,.1)}
+.wire{flex:1;height:2px;position:relative;background:var(--line2);overflow:hidden;border-radius:2px}
+.wire i{position:absolute;top:-2px;width:28px;height:6px;border-radius:3px;animation:flow 1.6s linear infinite}
+.wire.good i{background:var(--green);box-shadow:0 0 10px var(--green)}
+.wire.bad i{background:var(--red);box-shadow:0 0 10px var(--red);animation-name:flowbad}
+@keyframes flow{from{left:-30px}to{left:100%}}
+.wire.rev i{animation-name:flowrev}
+@keyframes flowrev{from{left:100%}to{left:-30px}}
+@keyframes flowbad{0%{left:-30px;opacity:1}75%{opacity:1}100%{left:72%;opacity:0}}
+.flow-note{display:flex;gap:10px;align-items:flex-start;margin-top:20px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:14.5px}
+.flow-note svg{flex:none;width:20px;height:20px;color:var(--cyan);margin-top:2px}
+.checks{list-style:none;margin-top:26px;display:grid;gap:14px}
+.checks li{display:flex;gap:12px;color:var(--muted)}
+.checks li b{color:var(--text)}
+.checks svg{flex:none;width:22px;height:22px;color:var(--green);margin-top:1px}
+
+/* Guard steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px;counter-reset:s}
+.stepc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;transition:border-color .3s,transform .3s}
+.stepc:hover{border-color:rgba(124,92,255,.5);transform:translateY(-4px)}
+.stepc::before{counter-increment:s;content:"0" counter(s);position:absolute;top:22px;right:22px;font-weight:800;font-size:14px;color:var(--dim)}
+.stepc h3{font-size:19px;margin:16px 0 8px}
+.stepc p{color:var(--muted);font-size:14.5px}
+@media(max-width:980px){.steps{grid-template-columns:1fr 1fr}}@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.i-violet{background:rgba(124,92,255,.15);color:#a993ff}.i-cyan{background:rgba(55,214,255,.12);color:var(--cyan)}.i-green{background:rgba(87,242,135,.12);color:var(--green)}.i-red{background:rgba(237,66,69,.13);color:#ff7a7c}.i-amber{background:rgba(250,166,26,.13);color:var(--amber)}.i-blue{background:rgba(111,140,255,.15);color:#9cb0ff}
+
+/* Features */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
+.feat::after{content:"";position:absolute;inset:auto -40% -60% auto;width:220px;height:220px;background:radial-gradient(circle,rgba(124,92,255,.18),transparent 70%);opacity:0;transition:opacity .4s}
+.feat:hover{transform:translateY(-4px);border-color:var(--line2)}.feat:hover::after{opacity:1}
+.feat h3{font-size:18px;margin:16px 0 8px}
+.feat p{color:var(--muted);font-size:14.5px}
+.feat.big{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+@media(max-width:980px){.features{grid-template-columns:1fr 1fr}.feat.big{grid-column:span 2}}
+@media(max-width:640px){.features{grid-template-columns:1fr}.feat.big{grid-column:span 1;grid-template-columns:1fr}}
+.console{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;padding:18px;background:var(--bg2);border-radius:14px;border:1px solid var(--line)}
+.console .node{width:auto;padding:10px 12px}
+
+/* Showcase */
+.tabs{display:flex;gap:8px;justify-content:center;margin:40px 0 30px;flex-wrap:wrap}
+.tab{padding:10px 18px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--muted);font:600 14px inherit;cursor:pointer;transition:.25s}
+.tab.on{background:var(--grad);color:#fff;border-color:transparent}
+.stage{max-width:980px;margin:0 auto;background:linear-gradient(180deg,#121522,#0b0d15);border:1px solid var(--line2);border-radius:24px;padding:26px;min-height:420px;box-shadow:0 40px 100px -40px rgba(124,92,255,.4)}
+.panel{display:none;animation:fade .5s}
+.panel.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pgrid{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;align-items:center}
+@media(max-width:760px){.pgrid{grid-template-columns:1fr}}
+.pcopy h3{font-size:24px;margin-bottom:10px}
+.pcopy p{color:var(--muted);margin-bottom:14px}
+.pcopy ul{list-style:none;display:grid;gap:9px;color:var(--muted);font-size:14.5px}
+.pcopy li::before{content:"→ ";color:var(--cyan)}
+.discord{background:#313338;border-radius:14px;padding:16px 16px 18px;font-size:14px;color:#dbdee1}
+.dmsg{display:flex;gap:12px}
+.dmsg>img{width:40px;height:40px;border-radius:50%;background:#1e1f22;padding:5px}
+.dname{font-weight:600;color:#fff}.dname em{font-style:normal;font-size:10px;background:#5865f2;color:#fff;padding:1px 5px;border-radius:3px;margin-left:5px;vertical-align:2px}.dname small{color:#949ba4;font-weight:400;font-size:12px;margin-left:6px}
+.embed{margin-top:6px;border-left:4px solid var(--amber);background:#2b2d31;border-radius:4px;padding:10px 14px 12px;max-width:520px}
+.embed.done{border-color:var(--green)}
+.embed b{display:block;color:#fff;margin-bottom:4px}
+.embed p{color:#dbdee1;font-size:13.5px;margin-bottom:8px}
+.efields{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;margin-bottom:10px}
+.efields div span{display:block;font-weight:600;color:#fff;font-size:12.5px}
+.embed img{border-radius:6px;width:100%;height:auto}
+.hot{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hot-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.hot-row:last-child{border:0}
+.hot-row b{color:var(--text)}
+.onpill{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--violet);color:#fff}
+.devs{display:grid;gap:8px;margin-top:12px}
+.devrow{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:11px;background:var(--bg2);border:1px solid var(--line);font-size:13.5px}
+.devrow .g{margin-left:auto;color:var(--green);font-size:12px;font-weight:600}
+.uptime{display:flex;gap:3px;margin-top:8px}
+.uptime i{flex:1;height:26px;border-radius:3px;background:var(--green);opacity:.85}
+.uptime i.g{background:#3a3f52}
+
+/* Locations */
+.map{position:relative;margin-top:50px;border:1px solid var(--line);border-radius:24px;background:radial-gradient(ellipse at center,rgba(124,92,255,.08),transparent 70%),var(--bg2);overflow:hidden;aspect-ratio:2.2/1}
+.map svg.world{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.city{position:absolute;transform:translate(-50%,-50%)}
+.city .pin{width:14px;height:14px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 0 rgba(55,214,255,.6);animation:pin 2.2s infinite;margin:0 auto}
+@keyframes pin{0%{box-shadow:0 0 0 0 rgba(55,214,255,.55)}100%{box-shadow:0 0 0 22px rgba(55,214,255,0)}}
+.city .tag{margin-top:10px;background:rgba(16,19,29,.92);border:1px solid var(--line2);border-radius:12px;padding:8px 12px;font-size:13px;white-space:nowrap;text-align:center}
+.city .tag b{display:block;font-size:14px}
+.city .tag small{color:var(--green);font-weight:600}
+.loc-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.loc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;gap:14px;align-items:center}
+.flag{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:.04em;background:var(--grad);color:#fff;box-shadow:0 10px 24px -10px rgba(124,92,255,.8)}
+.loc b{display:block;font-size:17px}.loc small{color:var(--muted)}
+@media(max-width:760px){.loc-cards{grid-template-columns:1fr}.city .tag{display:none}}
+
+/* Plans */
+.plans{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:56px;align-items:stretch}
+.plan{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 20px;display:flex;flex-direction:column;transition:transform .3s,border-color .3s}
+.plan:hover{transform:translateY(-6px);border-color:var(--line2)}
+.plan.hi{background:linear-gradient(180deg,rgba(124,92,255,.16),rgba(16,19,29,1) 55%);border-color:rgba(124,92,255,.65);box-shadow:0 30px 70px -30px rgba(124,92,255,.6)}
+.ribbon{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--grad);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:99px;white-space:nowrap}
+.plan h3{font-size:17px;color:var(--muted);font-weight:600}
+.price{font-size:40px;font-weight:800;letter-spacing:-.03em;margin:10px 0 2px}
+.price sup{font-size:18px;vertical-align:18px;margin-right:2px;color:var(--muted)}
+.per{font-size:13px;color:var(--dim);min-height:20px}
+.save{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:var(--green);background:rgba(87,242,135,.1);padding:3px 9px;border-radius:99px}
+.plan ul{list-style:none;margin:20px 0 24px;display:grid;gap:9px;font-size:14px;color:var(--muted)}
+.plan li{display:flex;gap:8px}
+.plan li svg{flex:none;width:17px;height:17px;color:var(--green);margin-top:2px}
+.plan .btn{margin-top:auto;justify-content:center;width:100%;padding:12px}
+@media(max-width:1100px){.plans{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.plans{grid-template-columns:1fr 1fr}}
+@media(max-width:470px){.plans{grid-template-columns:1fr}}
+.all-plans{text-align:center;color:var(--muted);margin-top:28px;font-size:15px}
+
+/* Payment */
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:56px}
+@media(max-width:860px){.pay{grid-template-columns:1fr}}
+.paycard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px;position:relative;overflow:hidden}
+.paycard h3{font-size:24px;margin:16px 0 6px}
+.paycard .tagline{color:var(--muted);margin-bottom:22px}
+.coins{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.coin{display:flex;align-items:center;gap:9px;padding:9px 14px 9px 9px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);font-weight:600;font-size:14px}
+.coin i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;color:#fff}
+.howpay{list-style:none;counter-reset:h;display:grid;gap:12px}
+.howpay li{counter-increment:h;display:flex;gap:12px;color:var(--muted);font-size:14.5px}
+.howpay li::before{content:counter(h);flex:none;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid var(--line2);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--text)}
+.howpay b{color:var(--text)}
+.warn{margin-top:20px;display:flex;gap:10px;padding:14px;border-radius:12px;background:rgba(250,166,26,.08);border:1px solid rgba(250,166,26,.3);font-size:14px;color:#f3d39a}
+.warn svg{flex:none;width:20px;height:20px;color:var(--amber)}
+.badge-fast{position:absolute;top:24px;right:24px;font-size:12px;font-weight:700;padding:5px 11px;border-radius:99px}
+
+/* Get started */
+.start{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px;position:relative}
+.start::before{content:"";position:absolute;top:44px;left:16%;right:16%;height:2px;background:linear-gradient(90deg,transparent,rgba(124,92,255,.6),rgba(55,214,255,.6),transparent)}
+.sc{text-align:center;padding:0 14px;position:relative}
+.sc .num{width:88px;height:88px;margin:0 auto 20px;border-radius:24px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line2);font-size:30px;font-weight:800;position:relative;z-index:1}
+.sc h3{font-size:19px;margin-bottom:8px}.sc p{color:var(--muted);font-size:15px}
+@media(max-width:760px){.start{grid-template-columns:1fr;gap:34px}.start::before{display:none}}
+
+/* FAQ */
+.faq{max-width:820px;margin:50px auto 0;display:grid;gap:12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 22px;transition:border-color .3s}
+details[open]{border-color:var(--line2)}
+summary{list-style:none;cursor:pointer;padding:20px 0;font-weight:600;font-size:16.5px;display:flex;justify-content:space-between;gap:20px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;color:var(--muted);transition:transform .3s;line-height:1}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);padding:0 0 20px;font-size:15px}
+
+/* CTA */
+.cta{margin:0 auto;max-width:var(--max);padding:0 24px}
+.cta-box{position:relative;overflow:hidden;border-radius:30px;padding:70px 40px;text-align:center;background:radial-gradient(600px 300px at 20% 0%,rgba(124,92,255,.45),transparent 70%),radial-gradient(600px 300px at 90% 100%,rgba(55,214,255,.3),transparent 70%),var(--card);border:1px solid var(--line2)}
+.cta-box h2{font-size:clamp(30px,4.6vw,52px)}
+.cta-box .hero-ctas{justify-content:center;margin-bottom:0}
+
+footer{padding:70px 0 40px;margin-top:110px;border-top:1px solid var(--line);color:var(--muted);font-size:14.5px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+.foot h4{color:var(--text);font-size:14px;margin-bottom:14px}
+.foot a{display:block;margin-bottom:9px}.foot a:hover{color:var(--text)}
+.copy{margin-top:46px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--dim);font-size:13.5px}
+@media(max-width:760px){.foot{grid-template-columns:1fr 1fr}}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.2 4.2L19 7"/></symbol>
+  <symbol id="discord" viewBox="0 0 24 24"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.4C.6 9 0 13.6.3 18.1a19.7 19.7 0 0 0 6 3l1.3-2a12.7 12.7 0 0 1-2-1l.5-.4a14 14 0 0 0 11.8 0l.5.4a12.6 12.6 0 0 1-2 1l1.3 2a19.6 19.6 0 0 0 6-3c.4-5.2-.7-9.7-3.4-13.7ZM8.5 15.3c-1.2 0-2.1-1-2.1-2.4 0-1.3.9-2.4 2.1-2.4s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm7 0c-1.2 0-2.1-1-2.1-2.4 0-1.3.9-2.4 2.1-2.4s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></symbol>
+  <symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.3 10.4 4v7.2H3V5.3Zm8.4-1.4L21 2.5v8.7h-9.6V3.9ZM3 12.8h7.4V20L3 18.8v-6Zm8.4 0H21v8.7l-9.6-1.4v-7.3Z"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/></symbol>
+  <symbol id="bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></g></symbol>
+  <symbol id="pad" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 8h10a5 5 0 0 1 4.8 6.4l-.8 2.8a2.5 2.5 0 0 1-4.3 1L14.6 16H9.4l-2.1 2.2a2.5 2.5 0 0 1-4.3-1l-.8-2.8A5 5 0 0 1 7 8Z"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01"/></g></symbol>
+  <symbol id="wifi" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.4a10.5 10.5 0 0 1 14 0M8.5 15.9a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="19.2" r=".9" fill="currentColor"/></g></symbol>
+  <symbol id="cut" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v6M12 16v6M4.9 4.9l4.2 4.2M14.9 14.9l4.2 4.2M2 12h6M16 12h6"/></g></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/></g></symbol>
+  <symbol id="refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11A8 8 0 0 0 6.3 5.7L4 8M4 3v5h5M4 13a8 8 0 0 0 13.7 5.3L20 16M20 21v-5h-5"/></g></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></g></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16ZM10 21h4"/></g></symbol>
+  <symbol id="paint" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.9 1.4-2-.5-1.3.4-2.5 1.8-2.5H18a3 3 0 0 0 3-3C21 7.4 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="10" cy="7" r="1" fill="currentColor"/><circle cx="15" cy="7.5" r="1" fill="currentColor"/></g></symbol>
+  <symbol id="block" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></g></symbol>
+  <symbol id="target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></g></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></g></symbol>
+  <symbol id="warn" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></g></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg>
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="logo"><img src="assets/icon.png" alt="">EnakVPN</a>
+    <div class="links" id="links">
+      <a href="#protection">Protection</a><a href="#features">Features</a><a href="#showcase">Showcase</a>
+      <a href="#locations">Locations</a><a href="#plans">Plans</a><a href="#payment">Payment</a><a href="#faq">FAQ</a>
+    </div>
+    <a class="btn btn-primary nav-cta" href="#plans">Get protected</a>
+    <button class="burger" id="burger" aria-label="Menu"><svg width="26" height="26"><use href="#menu"/></svg></button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="grid-bg"></div>
+  <div class="wrap hero-in">
+    <div>
+      <span class="pill rv"><b><span class="dot"></span>Guard on</b> London · Canada · Sydney, watched every second</span>
+      <h1 class="rv d1">They can't hit<br>what they <span class="grad-text">can't see.</span></h1>
+      <p class="lead rv d2">EnakVPN is the gaming VPN that hides your home IP behind our guarded servers. Attacks aimed at you land on us, and our guard blocks them while you keep playing.</p>
+      <div class="hero-ctas rv d3">
+        <a class="btn btn-primary" href="#plans"><svg><use href="#shield"/></svg>See plans from $2.99</a>
+        <a class="btn btn-ghost" href="https://discord.gg/WjhGEk3GKt" target="_blank" rel="noopener"><svg><use href="#discord"/></svg>Join the Discord</a>
+      </div>
+      <div class="trust rv d4">
+        <span><svg><use href="#check"/></svg>Key in minutes</span>
+        <span><svg><use href="#check"/></svg>Every location in every plan</span>
+        <span><svg><use href="#check"/></svg>No traffic logs</span>
+      </div>
+    </div>
+
+    <div class="rv d2" style="position:relative">
+      <div class="device">
+        <div class="dev-top">
+          <span class="logo"><img src="assets/icon.png" alt="">EnakVPN</span>
+          <span class="winbtns"><i></i><i></i><i></i></span>
+        </div>
+        <div class="dev-body">
+          <div class="shield-zone">
+            <div class="shield" id="heroShield" title="Tap to connect"><img src="assets/icon.png" alt="Connect"></div>
+            <div class="state" id="heroState"><span class="dot"></span>Protected</div>
+            <div class="sub" id="heroSub">Your game traffic goes through London</div>
+          </div>
+          <div class="dev-side">
+            <div class="mini">
+              <h4>Server location</h4>
+              <div class="locs" id="heroLocs"><button class="on">London</button><button>Canada</button><button>Sydney</button></div>
+            </div>
+            <div class="mini chart-box">
+              <h4>Guard</h4><span class="demo-tag">demo</span>
+              <canvas id="heroChart" width="560" height="236"></canvas>
+              <div class="chart-legend"><span><i style="background:var(--red)"></i>Incoming</span><span><i style="background:var(--green)"></i>Blocked</span></div>
+            </div>
+            <div class="mini toggles">
+              <div class="tg">Kill switch <span class="sw"></span></div>
+              <div class="tg">Show on my Discord profile <span class="sw"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="float-badge fb1"><span class="ico i-green"><svg><use href="#shield"/></svg></span><div><b>435K packets/s</b><small>biggest flood blocked so far</small></div></div>
+      <div class="float-badge fb2"><span class="ico i-violet"><svg><use href="#eye"/></svg></span><div><b>Your IP: hidden</b><small>other players see ours</small></div></div>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stats-in rv">
+      <div class="stat"><div class="n grad-text"><span data-count="3">0</span></div><div class="l">Guarded locations: London, Canada, Sydney</div></div>
+      <div class="stat"><div class="n grad-text"><span data-count="435" data-suffix="K">0</span></div><div class="l">Packets a second in the biggest flood blocked so far</div></div>
+      <div class="stat"><div class="n grad-text"><span data-count="1.1" data-decimals="1" data-suffix=" Gbit/s">0</span></div><div class="l">Biggest attack by size, blocked on London</div></div>
+      <div class="stat"><div class="n grad-text">24/7</div><div class="l">Automatic guard, checking every second</div></div>
+    </div>
+  </div>
+</div>
+
+<section id="protection">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <span class="eyebrow rv">Why EnakVPN</span>
+        <h2 class="rv d1">Getting booted offline<br>ends <span class="grad-text">here.</span></h2>
+        <p class="lead rv d2">In most online games, other players can find your home IP address. With it, anyone can flood your connection and knock you offline mid-match. EnakVPN puts our server between you and them.</p>
+        <ul class="checks rv d3">
+          <li><svg><use href="#check"/></svg><span><b>Your home IP stays private.</b> Lobbies, parties and game servers only ever see the EnakVPN server.</span></li>
+          <li><svg><use href="#check"/></svg><span><b>Attacks hit a guarded server, not your router.</b> Our guard filters the flood before it reaches you.</span></li>
+          <li><svg><use href="#check"/></svg><span><b>Built for games.</b> WireGuard keeps the tunnel light and fast, so it stays out of your way.</span></li>
+        </ul>
+      </div>
+      <div class="flow rv d2">
+        <div class="flow-row"><div class="node att">Attacker<small>floods the IP</small></div><div class="wire bad"><i></i><i style="animation-delay:.5s"></i><i style="animation-delay:1.05s"></i></div><div class="node guard">EnakVPN guard<small>blocks it</small></div></div>
+        <div class="flow-row" style="justify-content:flex-end"><div style="width:118px;text-align:center;color:var(--violet);font-size:22px;line-height:1">↓</div></div>
+        <div class="flow-row"><div class="node you">You<small>still in the game</small></div><div class="wire good rev"><i></i><i style="animation-delay:.8s"></i></div><div class="node">Clean traffic<small>only what you asked for</small></div></div>
+        <div class="flow-note"><svg><use href="#info"/></svg><span>Only traffic you started (your game, your party chat, your downloads) is let through. Anything nobody asked for, like a flood, gets dropped at our server.</span></div>
+      </div>
+    </div>
+
+    <div class="center" style="margin-top:120px">
+      <span class="eyebrow rv">The guard</span>
+      <h2 class="rv d1">Four layers, all <span class="grad-text">automatic.</span></h2>
+      <p class="lead rv d2">Nobody has to be awake for it to work. The guard runs on every server, every second of the day.</p>
+    </div>
+    <div class="steps">
+      <div class="stepc rv"><span class="ico i-violet"><svg><use href="#block"/></svg></span><h3>Filter</h3><p>Traffic nobody asked for is dropped before it can touch the VPN. Customers' own connections are never counted as an attack.</p></div>
+      <div class="stepc rv d1"><span class="ico i-cyan"><svg><use href="#eye"/></svg></span><h3>Detect</h3><p>Every second, each server compares its traffic with what's normal for that time of day. A real flood stands out in seconds.</p></div>
+      <div class="stepc rv d2"><span class="ico i-amber"><svg><use href="#target"/></svg></span><h3>Tighten</h3><p>Under attack, strict mode clamps down on everyone who isn't a connected customer. Your connection stays untouched.</p></div>
+      <div class="stepc rv d3"><span class="ico i-red"><svg><use href="#lock"/></svg></span><h3>Remember</h3><p>Repeat attackers are blocked automatically next time, and every attack is recorded so the guard learns its shape.</p></div>
+    </div>
+
+    <div class="split" style="margin-top:110px">
+      <div class="rv">
+        <div class="discord">
+          <div class="dmsg">
+            <img src="assets/icon.png" alt="">
+            <div style="flex:1;min-width:0">
+              <div class="dname">EnakVPN attack log<em>APP</em><small>#sydney-attack-log</small></div>
+              <div class="embed done">
+                <b>✅ Attack on Sydney: blocked</b>
+                <p>The guard filtered this attack on the Sydney server. Players connected through EnakVPN stayed protected.</p>
+                <div class="efields"><div><span>Lasted</span>1 min 52 s</div><div><span>Biggest size</span>223 Mbit/s · 435,290 packets/s</div></div>
+                <img src="assets/attack-chart.png" alt="Chart of a real attack on Sydney: incoming traffic and what the guard blocked">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow rv">Nothing hidden</span>
+        <h2 class="rv d1">Watch the attacks <span class="grad-text">bounce off.</span></h2>
+        <p class="lead rv d2">Every location has its own attack log in our Discord. When an attack starts, a post goes up and updates every second with a live chart: what's hitting the server, what the guard is blocking, and when it stepped in.</p>
+        <ul class="checks rv d3">
+          <li><svg><use href="#check"/></svg><span><b>Real data, live.</b> The chart on the left is a real attack on our Sydney server.</span></li>
+          <li><svg><use href="#check"/></svg><span><b>Your locations, automatically.</b> Your key unlocks the attack log for each location it can use.</span></li>
+          <li><svg><use href="#check"/></svg><span><b>Private by design.</b> The logs never show an IP address, a port or a customer.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" style="background:linear-gradient(180deg,transparent,rgba(124,92,255,.04),transparent)">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow rv">Features</span>
+      <h2 class="rv d1">Everything a gamer needs.<br><span class="grad-text">Nothing you don't.</span></h2>
+      <p class="lead rv d2">One app for Windows. Tap the shield and you're protected.</p>
+    </div>
+    <div class="features">
+      <div class="feat big rv">
+        <div>
+          <span class="ico i-violet"><svg><use href="#pad"/></svg></span>
+          <h3>Console hotspot: protect your PlayStation or Xbox</h3>
+          <p>Turn on the hotspot and your PC shares the protected connection with your console over Wi-Fi. EnakVPN connects to the fastest server and shares it for you, and you can see every device that joins.</p>
+        </div>
+        <div class="console"><div class="node">🎮 Console</div><div class="wire good" style="max-width:70px"><i></i></div><div class="node guard">💻 Your PC</div><div class="wire good" style="max-width:70px"><i style="animation-delay:.6s"></i></div><div class="node you">🛡️ EnakVPN</div></div>
+      </div>
+      <div class="feat rv d1"><span class="ico i-cyan"><svg><use href="#bolt"/></svg></span><h3>One tap, fastest server</h3><p>Pick London, Canada or Sydney, or let the app choose the fastest one for you.</p></div>
+      <div class="feat rv"><span class="ico i-red"><svg><use href="#cut"/></svg></span><h3>Kill switch</h3><p>If the VPN ever drops, your internet is blocked until it's back, so your real IP never leaks mid-game.</p></div>
+      <div class="feat rv d1"><span class="ico i-green"><svg><use href="#globe"/></svg></span><h3>Open NAT</h3><p>Party up and host without NAT trouble, through the protected tunnel.</p></div>
+      <div class="feat rv d2"><span class="ico i-blue"><svg><use href="#chart"/></svg></span><h3>Live traffic and uptime</h3><p>See which servers your games are talking to, and every location's uptime over the last 24 hours.</p></div>
+      <div class="feat rv"><span class="ico i-violet"><svg><use href="#discord"/></svg></span><h3>Discord built in</h3><p>"Protected through London" on your Discord profile, and your Customer role is added automatically. No verification hassle.</p></div>
+      <div class="feat rv d1"><span class="ico i-cyan"><svg><use href="#refresh"/></svg></span><h3>Updates itself</h3><p>New versions install on their own once you disconnect, and every update is signed so only real ones get in.</p></div>
+      <div class="feat rv d2"><span class="ico i-amber"><svg><use href="#bell"/></svg></span><h3>Renewal reminders</h3><p>A heads-up by DM 3 days before your key runs out. Renewing adds the time to the key you already have.</p></div>
+      <div class="feat rv"><span class="ico i-green"><svg><use href="#lock"/></svg></span><h3>Locked to your PC</h3><p>Your key works on your PC only, so nobody can share or steal it. Got a new PC? We can move it for you.</p></div>
+      <div class="feat rv d1"><span class="ico i-blue"><svg><use href="#paint"/></svg></span><h3>Make it yours</h3><p>Pick your own accent colour or match your Windows theme. Light or dark.</p></div>
+      <div class="feat rv d2"><span class="ico i-red"><svg><use href="#eye"/></svg></span><h3>No traffic logs</h3><p>We never record the sites you visit, the games you play, your DNS lookups or what you send.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="showcase">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow rv">Showcase</span>
+      <h2 class="rv d1">See it <span class="grad-text">in action.</span></h2>
+    </div>
+    <div class="tabs rv d2" id="tabs">
+      <button class="tab on" data-p="p1">The app</button>
+      <button class="tab" data-p="p2">Console hotspot</button>
+      <button class="tab" data-p="p3">Live attack log</button>
+      <button class="tab" data-p="p4">Server uptime</button>
+    </div>
+    <div class="stage rv d3">
+      <div class="panel on" id="p1">
+        <div class="pgrid">
+          <div class="pcopy">
+            <h3>Tap the shield. That's it.</h3>
+            <p>Paste your key once and you're set. Every time after that, it's a single tap.</p>
+            <ul><li>Choose a location or let it pick the fastest</li><li>See how many days are left on your key</li><li>Buy or renew right inside the app</li><li>Kill switch with one toggle</li></ul>
+          </div>
+          <div class="shield-zone" style="padding:40px 20px">
+            <div class="shield" id="demoShield"><img src="assets/icon.png" alt=""></div>
+            <div class="state" id="demoState"><span class="dot"></span>Protected</div>
+            <div class="sub">Tap the shield to try it</div>
+          </div>
+        </div>
+      </div>
+      <div class="panel" id="p2">
+        <div class="pgrid">
+          <div class="pcopy">
+            <h3>Your console, protected too.</h3>
+            <p>PlayStation and Xbox players: your PC becomes a protected Wi-Fi hotspot for your console.</p>
+            <ul><li>Connects to the fastest server, then shares it</li><li>Re-shares by itself after every reconnect</li><li>See every device that joins</li></ul>
+          </div>
+          <div class="hot">
+            <div class="hot-row"><b>Console hotspot</b><span class="onpill">ON</span></div>
+            <div class="hot-row">Shared through<b>London (fastest)</b></div>
+            <div class="hot-row">Re-share after every reconnect<span class="sw"></span></div>
+            <div style="font-size:11.5px;letter-spacing:.1em;color:var(--dim);margin-top:14px;font-weight:600">CONNECTED DEVICES · 2</div>
+            <div class="devs"><div class="devrow">🎮 PlayStation 5<span class="g">● protected</span></div><div class="devrow">🎮 Xbox Series X<span class="g">● protected</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel" id="p3">
+        <div class="pgrid">
+          <div class="pcopy">
+            <h3>A live chart for every attack.</h3>
+            <p>While an attack is going, its post in your location's Discord channel updates every second.</p>
+            <ul><li>Red: everything hitting the server</li><li>Green: what the guard blocked</li><li>Dashed lines: when the attack started and when the guard stepped in</li></ul>
+          </div>
+          <div class="discord">
+            <div class="dmsg"><img src="assets/icon.png" alt=""><div style="flex:1;min-width:0">
+              <div class="dname">EnakVPN attack log<em>APP</em><small>live</small></div>
+              <div class="embed"><b>🛡️ Attack on London: being blocked</b>
+                <div class="efields"><div><span>Biggest so far</span><span style="font-weight:400;color:#dbdee1" id="bigNow">1.1 Gbit/s · 118,402 packets/s</span></div><div><span>Right now</span><span style="font-weight:400;color:#dbdee1" id="rightNow">964 Mbit/s · 101,220 packets/s</span></div></div>
+                <img src="assets/attack-chart.png" alt="Live attack chart">
+              </div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel" id="p4">
+        <div class="pgrid">
+          <div class="pcopy">
+            <h3>Check before you queue.</h3>
+            <p>The app shows each location's uptime over the last 24 hours, so you know where to play.</p>
+            <ul><li>Each bar is 30 minutes</li><li>Checked about every 30 seconds</li><li>Green means it answered</li></ul>
+          </div>
+          <div class="hot" id="uptimes"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="locations">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow rv">Locations</span>
+      <h2 class="rv d1">Three continents. <span class="grad-text">One key.</span></h2>
+      <p class="lead rv d2">Every plan includes every location. Switch whenever you like.</p>
+    </div>
+    <div class="map rv d2">
+      <svg class="world" viewBox="0 0 1000 455" preserveAspectRatio="xMidYMid slice" id="world"></svg>
+      <div class="city" style="left:50%;top:21.4%"><div class="pin"></div><div class="tag"><b>London</b><small>● guarded</small></div></div>
+      <div class="city" style="left:29.5%;top:24.8%"><div class="pin"></div><div class="tag"><b>Canada</b><small>● guarded</small></div></div>
+      <div class="city" style="left:92%;top:68.8%"><div class="pin"></div><div class="tag"><b>Sydney</b><small>● guarded</small></div></div>
+    </div>
+    <div class="loc-cards">
+      <div class="loc rv"><span class="flag">UK</span><div><b>London</b><small>Best for the UK and Europe</small></div></div>
+      <div class="loc rv d1"><span class="flag">CA</span><div><b>Canada</b><small>Best for North America</small></div></div>
+      <div class="loc rv d2"><span class="flag">AU</span><div><b>Sydney</b><small>Best for Australia and New Zealand</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="plans">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow rv">Plans</span>
+      <h2 class="rv d1">Simple pricing. <span class="grad-text">Every feature.</span></h2>
+      <p class="lead rv d2">Every plan gets the full app, all three locations and the guard. The only difference is how long it lasts.</p>
+    </div>
+    <div class="plans" id="planGrid"></div>
+    <p class="all-plans rv">Prices in US dollars. Your key's time starts when it's made. Renewing adds the time to the key you already have.</p>
+  </div>
+</section>
+
+<section id="payment" style="padding-top:40px">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow rv">Payment</span>
+      <h2 class="rv d1">Pay your way. <span class="grad-text">Get your key fast.</span></h2>
+      <p class="lead rv d2">No card details and no home address needed.</p>
+    </div>
+    <div class="pay">
+      <div class="paycard rv">
+        <span class="badge-fast i-green">⚡ Instant</span>
+        <span class="ico i-amber" style="width:46px;height:46px;font-size:22px">₿</span>
+        <h3>Crypto</h3>
+        <p class="tagline">Your key arrives automatically as soon as the payment is seen.</p>
+        <div class="coins">
+          <span class="coin"><i style="background:#f7931a">₿</i>Bitcoin</span>
+          <span class="coin"><i style="background:#627eea">Ξ</i>Ethereum</span>
+          <span class="coin"><i style="background:#345d9d">Ł</i>Litecoin</span>
+        </div>
+        <ol class="howpay">
+          <li><span>In the app press <b>Buy a key</b>, or type <b>/buy</b> in #buy-a-key on our Discord.</span></li>
+          <li><span>Choose a plan and a coin, then send the exact amount shown.</span></li>
+          <li><span>Your key arrives by itself: in the app, or by Discord DM.</span></li>
+        </ol>
+      </div>
+      <div class="paycard rv d1">
+        <span class="badge-fast i-blue">Within minutes</span>
+        <span class="ico i-blue" style="width:46px;height:46px;font-weight:800;font-size:20px">P</span>
+        <h3>PayPal</h3>
+        <p class="tagline">Pay with PayPal and your key arrives once PayPal confirms it.</p>
+        <ol class="howpay">
+          <li><span>Type <b>/paypal</b> in #buy-a-key on our Discord, or choose PayPal in the app.</span></li>
+          <li><span>Send the exact amount shown as <b>Friends &amp; Family</b>.</span></li>
+          <li><span>Enter the <b>transaction ID</b> from your PayPal receipt. Your key arrives by DM within minutes.</span></li>
+        </ol>
+        <div class="warn"><svg><use href="#warn"/></svg><span><b>Friends &amp; Family only.</b> Payments sent as Goods &amp; Services are not accepted and don't get a key.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow rv">Get started</span>
+      <h2 class="rv d1">Protected in <span class="grad-text">three steps.</span></h2>
+    </div>
+    <div class="start">
+      <div class="sc rv"><div class="num grad-text">1</div><h3>Get a key</h3><p>Choose a plan and pay with crypto or PayPal. Your key comes straight to you.</p></div>
+      <div class="sc rv d1"><div class="num grad-text">2</div><h3>Download the app</h3><p>Grab EnakVPN for Windows from #download on our Discord. No other software needed.</p></div>
+      <div class="sc rv d2"><div class="num grad-text">3</div><h3>Tap the shield</h3><p>Paste your key, pick a location and connect. Your IP is hidden from then on.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow rv">FAQ</span>
+      <h2 class="rv d1">Questions, <span class="grad-text">answered.</span></h2>
+    </div>
+    <div class="faq">
+      <details class="rv"><summary>What does EnakVPN actually protect me from?</summary><p>DDoS attacks aimed at your home connection. Other players normally see your home IP; with EnakVPN they only see our server's. Attacks then land on our guarded server, where they're filtered, instead of knocking your internet offline.</p></details>
+      <details class="rv"><summary>Does it work with PlayStation and Xbox?</summary><p>Yes. Turn on the console hotspot in the app and your PC shares the protected connection with your console over Wi-Fi. The app connects to the fastest server and shares it for you.</p></details>
+      <details class="rv"><summary>Which devices can I use?</summary><p>The app runs on Windows. Each key is locked to one PC, so nobody else can use it. Consoles connect through that PC's hotspot. If you get a new PC, ask us on Discord and we'll move your key.</p></details>
+      <details class="rv"><summary>Will it lower my ping?</summary><p>EnakVPN is built to keep you online, not to promise lower ping. It uses WireGuard, a very light tunnel, and you can choose the location closest to you or to your game's servers. The app can also pick the fastest one for you.</p></details>
+      <details class="rv"><summary>Do you keep logs?</summary><p>We never record the websites you visit, the games you play, your DNS lookups or the contents of your traffic. We only keep what's needed to run your key, like its expiry date and the last IP it connected from.</p></details>
+      <details class="rv"><summary>How fast do I get my key?</summary><p>Crypto: automatically, as soon as the payment is seen. PayPal (Friends &amp; Family): by Discord DM, usually within a few minutes.</p></details>
+      <details class="rv"><summary>What happens when my key runs out?</summary><p>You'll get a DM 3 days before. Renew in the app or with /buy on Discord, and the time is added to the key you already have, so nothing else changes.</p></details>
+      <details class="rv"><summary>Where do I get help?</summary><p>Join our Discord. You'll find setup guides, updates and support there, and the app's "Copy support info" button gives us everything we need to help quickly.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <div class="cta-box rv">
+    <h2>Stop getting booted.<br><span class="grad-text">Start playing.</span></h2>
+    <p class="lead" style="margin:0 auto">Join the EnakVPN Discord, grab a key and be protected in a couple of minutes.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="https://discord.gg/WjhGEk3GKt" target="_blank" rel="noopener"><svg><use href="#discord"/></svg>Join the Discord</a>
+      <a class="btn btn-ghost" href="#plans"><svg><use href="#shield"/></svg>See plans</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a href="#top" class="logo" style="margin-bottom:14px"><img src="assets/icon.png" alt="">EnakVPN</a><p style="max-width:300px">The gaming VPN that hides your IP behind guarded servers in London, Canada and Sydney.</p></div>
+      <div><h4>Product</h4><a href="#protection">Protection</a><a href="#features">Features</a><a href="#showcase">Showcase</a><a href="#locations">Locations</a></div>
+      <div><h4>Buy</h4><a href="#plans">Plans</a><a href="#payment">Payment methods</a><a href="#start">Get started</a></div>
+      <div><h4>Help</h4><a href="#faq">FAQ</a><a href="https://discord.gg/WjhGEk3GKt" target="_blank" rel="noopener">Discord support</a></div>
+    </div>
+    <div class="copy"><span>© <span id="year">2026</span> EnakLTD. All rights reserved.</span><span>Windows app · WireGuard® is a registered trademark of Jason A. Donenfeld.</span></div>
+  </div>
+</footer>
+
+<script>
+const DISCORD = "https://discord.gg/WjhGEk3GKt";
+const PLANS = [
+  {name:"Day Pass", price:2.99, days:1, blurb:"Try it out, or cover one big night"},
+  {name:"Weekly", price:6.99, days:7, blurb:"A full week of protection"},
+  {name:"Monthly", price:14.99, days:30, blurb:"The everyday choice"},
+  {name:"Season", price:34.99, days:90, blurb:"Three months, covered"},
+  {name:"Yearly", price:99.00, days:365, blurb:"Set it and forget it", best:true},
+];
+const dayRate = PLANS[0].price;
+document.getElementById("planGrid").innerHTML = PLANS.map((p, i) => {
+  const perDay = p.price / p.days;
+  const save = Math.round((1 - perDay / dayRate) * 100);
+  const [whole, cents] = p.price.toFixed(2).split(".");
+  return `<div class="plan rv d${i % 4}${p.best ? " hi" : ""}">
+    ${p.best ? '<span class="ribbon">Best value</span>' : ""}
+    <h3>${p.name}</h3>
+    <div class="price"><sup>$</sup>${whole}<span style="font-size:22px">.${cents}</span></div>
+    <div class="per">${p.days === 1 ? "for 24 hours" : `${p.days} days · $${perDay.toFixed(2)} a day`}</div>
+    ${save > 0 ? `<span class="save">Save ${save}%</span>` : '<span class="save" style="visibility:hidden">-</span>'}
+    <ul>
+      <li><svg><use href="#check"/></svg>All 3 locations</li>
+      <li><svg><use href="#check"/></svg>DDoS guard, 24/7</li>
+      <li><svg><use href="#check"/></svg>Console hotspot</li>
+      <li><svg><use href="#check"/></svg>Kill switch</li>
+      <li><svg><use href="#check"/></svg>${p.blurb}</li>
+    </ul>
+    <a class="btn ${p.best ? "btn-primary" : "btn-ghost"}" href="${DISCORD}" target="_blank" rel="noopener">Get ${p.name}</a>
+  </div>`;
+}).join("");
+
+// Nav
+const nav = document.getElementById("nav");
+addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 20), {passive:true});
+document.getElementById("burger").onclick = () => document.getElementById("links").classList.toggle("open");
+document.querySelectorAll("#links a").forEach(a => a.onclick = () => document.getElementById("links").classList.remove("open"));
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// Reveal + counters
+const counted = new WeakSet();
+function countUp(el){
+  if (counted.has(el)) return; counted.add(el);
+  const end = parseFloat(el.dataset.count), dec = +(el.dataset.decimals || 0), suf = el.dataset.suffix || "";
+  const t0 = performance.now(), dur = 1600;
+  (function tick(t){
+    const k = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = (end * e).toFixed(dec) + suf;
+    if (k < 1) requestAnimationFrame(tick);
+  })(t0);
+}
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add("in");
+  e.target.querySelectorAll("[data-count]").forEach(countUp);
+  io.unobserve(e.target);
+}), {threshold:.14});
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+
+// Shields: tap to connect / disconnect
+function shieldToggle(shield, state, sub){
+  shield.addEventListener("click", () => {
+    const off = !shield.classList.contains("off");
+    if (off) {
+      shield.classList.add("off"); state.className = "state off"; state.innerHTML = "Not protected";
+      if (sub) sub.textContent = "Tap the shield to connect";
+    } else {
+      state.className = "state off"; state.innerHTML = "Connecting…";
+      setTimeout(() => {
+        shield.classList.remove("off"); state.className = "state"; state.innerHTML = '<span class="dot"></span>Protected';
+        if (sub) sub.textContent = "Your game traffic goes through " + currentLoc;
+      }, 900);
+    }
+  });
+}
+let currentLoc = "London";
+shieldToggle(document.getElementById("heroShield"), document.getElementById("heroState"), document.getElementById("heroSub"));
+shieldToggle(document.getElementById("demoShield"), document.getElementById("demoState"));
+document.querySelectorAll("#heroLocs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#heroLocs button").forEach(x => x.classList.remove("on"));
+  b.classList.add("on"); currentLoc = b.textContent;
+  if (!document.getElementById("heroShield").classList.contains("off"))
+    document.getElementById("heroSub").textContent = "Your game traffic goes through " + currentLoc;
+});
+
+// Tabs
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
+  document.querySelectorAll(".tab").forEach(x => x.classList.remove("on"));
+  document.querySelectorAll(".panel").forEach(x => x.classList.remove("on"));
+  t.classList.add("on"); document.getElementById(t.dataset.p).classList.add("on");
+});
+
+// Uptime bars (illustration)
+document.getElementById("uptimes").innerHTML = ["London","Canada","Sydney"].map(n =>
+  `<div style="margin-bottom:16px"><div class="hot-row" style="padding:0;border:0"><b>${n}</b><span style="color:var(--green);font-size:13px;font-weight:600">● online</span></div>
+   <div class="uptime">${Array.from({length:48}, (_, i) => `<i${(n === "Canada" && i === 17) ? ' class="g"' : ""}></i>`).join("")}</div></div>`).join("");
+
+// Live attack numbers in the showcase (illustration)
+setInterval(() => {
+  const pps = 88000 + Math.random() * 30000, mb = pps * 0.0094;
+  document.getElementById("rightNow").textContent = (mb >= 1000 ? (mb / 1000).toFixed(1) + " Gbit/s" : Math.round(mb) + " Mbit/s") + " · " + Math.round(pps).toLocaleString("en-US") + " packets/s";
+}, 1000);
+
+// Hero chart: a demo of the guard catching a flood
+(function(){
+  const c = document.getElementById("heroChart"), g = c.getContext("2d");
+  const W = c.width, H = c.height, N = 70;
+  let inc = Array(N).fill(0).map(() => 3 + Math.random() * 3), blk = Array(N).fill(0), t = 0, phase = 0, startAt = -1, guardAt = -1;
+  function next(){
+    t++;
+    const cycle = t % 90;
+    let i, b;
+    if (cycle < 25) { i = 3 + Math.random() * 3; b = 0; }
+    else if (cycle < 70) {
+      const k = cycle - 25;
+      i = k < 3 ? 20 + k * 25 : 60 + Math.sin(k / 3) * 14 + Math.random() * 10 + (k > 12 && k < 16 ? 40 : 0);
+      b = k < 1 ? 0 : i * (0.94 + Math.random() * .05);
+      if (k === 0) startAt = N - 1;
+      if (k === 1) guardAt = N - 1;
+    } else { i = 3 + Math.random() * 3; b = 0; }
+    inc.push(i); blk.push(b); inc.shift(); blk.shift();
+    if (startAt >= 0) startAt--; if (guardAt >= 0) guardAt--;
+  }
+  function draw(){
+    g.clearRect(0, 0, W, H);
+    g.strokeStyle = "rgba(255,255,255,.06)"; g.lineWidth = 1;
+    for (let y = 0; y <= 4; y++) { g.beginPath(); g.moveTo(0, 10 + y * (H - 20) / 4); g.lineTo(W, 10 + y * (H - 20) / 4); g.stroke(); }
+    const x = i => i * W / (N - 1), y = v => H - 10 - v / 120 * (H - 20);
+    function area(arr, fill){ g.beginPath(); g.moveTo(0, H - 10); arr.forEach((v, i) => g.lineTo(x(i), y(v))); g.lineTo(W, H - 10); g.closePath(); g.fillStyle = fill; g.fill(); }
+    function line(arr, col){ g.beginPath(); arr.forEach((v, i) => i ? g.lineTo(x(i), y(v)) : g.moveTo(x(i), y(v))); g.strokeStyle = col; g.lineWidth = 3; g.lineJoin = "round"; g.stroke(); }
+    area(inc, "rgba(237,66,69,.18)"); area(blk, "rgba(87,242,135,.22)"); line(blk, "#57f287"); line(inc, "#ed4245");
+    g.font = "600 20px Segoe UI, system-ui, sans-serif";
+    [[startAt, "#faa61a", "Attack started", 34], [guardAt, "#58aaff", "Guard stepped in", 60]].forEach(([at, col, label, ty]) => {
+      if (at < 0) return;
+      const px = x(at); g.setLineDash([6, 6]); g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); g.moveTo(px, 10); g.lineTo(px, H - 10); g.stroke(); g.setLineDash([]);
+      g.fillStyle = col; const w = g.measureText(label).width; g.fillText(label, px + 8 + w > W ? px - 8 - w : px + 8, ty);
+    });
+  }
+  for (let k = 0; k < 40; k++) next();
+  draw();
+  setInterval(() => { next(); draw(); }, 280);
+})();
+
+// A dotted world map, drawn from a tiny outline of the continents
+(function(){
+  const land = [
+    // rough continent shapes as [lon, lat] polygons
+    [[-168,65],[-140,70],[-95,72],[-75,62],[-60,55],[-55,48],[-66,44],[-75,35],[-81,25],[-97,26],[-105,22],[-118,32],[-125,42],[-125,50],[-140,59],[-160,58]],
+    [[-80,10],[-60,8],[-50,0],[-35,-6],[-40,-22],[-55,-34],[-68,-55],[-74,-45],[-71,-18],[-81,-5]],
+    [[-10,36],[-9,43],[-2,48],[-5,58],[5,62],[20,70],[40,68],[60,70],[100,76],[140,72],[170,66],[160,58],[140,50],[130,42],[122,30],[110,20],[100,8],[95,20],[80,8],[72,20],[58,25],[50,30],[36,36],[28,40],[12,44],[3,42]],
+    [[-17,15],[-10,5],[8,4],[10,-2],[13,-15],[18,-34],[27,-34],[40,-16],[51,12],[43,12],[32,30],[10,37],[-6,35]],
+    [[113,-22],[122,-18],[132,-12],[142,-11],[146,-19],[153,-28],[150,-37],[140,-38],[131,-32],[115,-34]],
+    [[-50,60],[-25,70],[-20,80],[-60,82],[-72,77]],
+    [[-6,50],[2,51],[0,56],[-5,58],[-8,54]],
+  ];
+  function inside(p, poly){ let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if ((yi > p[1]) !== (yj > p[1]) && p[0] < (xj - xi) * (p[1] - yi) / (yj - yi) + xi) c = !c; } return c; }
+  let dots = "";
+  for (let lat = 80; lat > -58; lat -= 3.2) for (let lon = -170; lon < 180; lon += 3.2)
+    if (land.some(poly => inside([lon, lat], poly))) dots += `<circle cx="${((lon + 180) / 360 * 1000).toFixed(1)}" cy="${((90 - lat) / 180 * 455).toFixed(1)}" r="2.1" fill="#6f8cff"/>`;
+  document.getElementById("world").innerHTML = dots;
+})();
+</script>
+</body>
+</html>
