@@ -289,6 +289,73 @@ footer{padding:70px 0 40px;margin-top:110px;border-top:1px solid var(--line);col
 .copy{margin-top:46px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--dim);font-size:13.5px}
 @media(max-width:760px){.foot{grid-template-columns:1fr 1fr}}
 
+/* Real app screenshots */
+.shots{display:flex;flex-direction:column;gap:12px;align-items:center}
+.shot{border-radius:16px;border:1px solid var(--line2);box-shadow:0 24px 60px -24px rgba(0,0,0,.9),0 0 0 6px rgba(255,255,255,.02);max-width:100%;height:auto}
+.shot-note{text-align:center;color:var(--dim);font-size:13px;margin-top:16px}
+
+/* Test attack */
+.lab{background:linear-gradient(180deg,#121522,#0b0d15);border:1px solid var(--line2);border-radius:26px;padding:28px;margin-top:50px;box-shadow:0 40px 100px -40px rgba(237,66,69,.35)}
+.lab-top{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+.lab-top h3{font-size:22px}.lab-top p{color:var(--muted);font-size:14.5px}
+.btn-attack{background:linear-gradient(135deg,#ed4245,#ff7a45);color:#fff;box-shadow:0 12px 34px -10px rgba(237,66,69,.8);font-size:16px;padding:15px 24px}
+.btn-attack:hover{transform:translateY(-2px)}
+.btn-attack:disabled{opacity:.55;cursor:default;transform:none}
+.lab-chart{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:12px}
+.lab-chart canvas{width:100%;height:250px;display:block}
+.lab-banner{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);opacity:0;transition:.4s;background:rgba(16,19,29,.94);border:1px solid rgba(87,242,135,.5);color:var(--green);font-weight:700;font-size:18px;padding:14px 22px;border-radius:14px;pointer-events:none;text-align:center;box-shadow:0 20px 50px -10px rgba(0,0,0,.8)}
+.lab-banner small{display:block;color:var(--muted);font-weight:500;font-size:13.5px;margin-top:3px}
+.lab-banner.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.lab-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.lab-stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.lab-stat b{display:block;font-size:22px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.lab-stat span{color:var(--dim);font-size:13px}
+.players{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.player{border-radius:16px;padding:16px 18px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;gap:16px;transition:border-color .3s,background .3s}
+.player .who{font-size:13px;color:var(--dim);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.player .ping{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;min-width:118px}
+.player .st{font-weight:600;font-size:14.5px}
+.player.good{border-color:rgba(87,242,135,.35)}.player.good .st{color:var(--green)}
+.player.bad{border-color:rgba(237,66,69,.55);background:rgba(237,66,69,.07)}.player.bad .st,.player.bad .ping{color:#ff6b6e}
+.player.warn .st,.player.warn .ping{color:var(--amber)}
+.demo-note{color:var(--dim);font-size:12.5px;margin-top:12px;text-align:center}
+@media(max-width:700px){.lab{padding:18px}.lab-stats{grid-template-columns:1fr 1fr 1fr}.lab-stat b{font-size:17px}.players{grid-template-columns:1fr}.lab-chart canvas{height:200px}}
+
+/* Plan quiz */
+.quiz{max-width:760px;margin:46px auto 0;background:var(--card);border:1px solid var(--line2);border-radius:22px;padding:28px;position:relative;overflow:hidden}
+.quiz::before{content:"";position:absolute;inset:-40% auto auto -20%;width:420px;height:420px;background:radial-gradient(circle,rgba(124,92,255,.16),transparent 70%);pointer-events:none}
+.quiz h3{font-size:22px;margin-bottom:4px;position:relative}
+.quiz .qsub{color:var(--muted);font-size:14.5px;margin-bottom:20px;position:relative}
+.qbar{height:4px;background:rgba(255,255,255,.06);border-radius:4px;margin-bottom:22px;overflow:hidden;position:relative}
+.qbar i{display:block;height:100%;width:0;background:var(--grad);transition:width .4s}
+.qstep{display:none;position:relative;animation:fade .45s}.qstep.on{display:block}
+.qstep h4{font-size:18px;margin-bottom:14px}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qopt{text-align:left;background:var(--bg2);border:1px solid var(--line2);color:var(--text);border-radius:14px;padding:14px 16px;font:600 15px inherit;cursor:pointer;transition:.2s}
+.qopt small{display:block;color:var(--dim);font-weight:500;font-size:12.5px;margin-top:2px}
+.qopt:hover{border-color:rgba(124,92,255,.7);background:rgba(124,92,255,.1);transform:translateY(-2px)}
+@media(max-width:560px){.qopts{grid-template-columns:1fr}}
+.qresult{text-align:center}
+.qresult .big{font-size:40px;font-weight:800;margin:6px 0}
+.qresult p{color:var(--muted);margin:0 auto 18px;max-width:520px}
+.qresult .hero-ctas{justify-content:center;margin:0}
+.qback{background:none;border:0;color:var(--muted);font:500 14px inherit;cursor:pointer;margin-top:14px}
+.qback:hover{color:var(--text)}
+
+/* Small touches */
+#loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+#loader.done{opacity:0;visibility:hidden}
+#loader svg{width:92px;height:92px;overflow:visible}
+#loader .outline{fill:none;stroke:url(#loadGrad);stroke-width:5;stroke-linejoin:round;stroke-dasharray:260;stroke-dashoffset:260;animation:draw 1s cubic-bezier(.6,.1,.3,1) forwards}
+#loader .fill{fill:rgba(124,92,255,.16);opacity:0;animation:pop .4s .8s forwards}
+#loader .tick{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:draw .35s .95s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{opacity:1}}
+#cursorGlow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(124,92,255,.13),rgba(55,214,255,.05) 40%,transparent 68%);opacity:0;transition:opacity .4s}
+#toast{position:fixed;left:50%;bottom:28px;z-index:90;transform:translate(-50%,30px);opacity:0;transition:.4s cubic-bezier(.2,.8,.2,1);background:rgba(16,19,29,.96);border:1px solid rgba(87,242,135,.45);border-radius:14px;padding:12px 18px 12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 20px 50px -12px rgba(0,0,0,.85);pointer-events:none}
+#toast.on{transform:translate(-50%,0);opacity:1}
+#toast b{display:block;color:var(--green)}#toast small{color:var(--muted)}
+
 /* Reveal */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -324,6 +391,17 @@ footer{padding:70px 0 40px;margin-top:110px;border-top:1px solid var(--line);col
   <symbol id="flag-au" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><use href="#ukart" transform="scale(.5)"/><polygon fill="#fff" points="15.00,18.00 15.87,20.70 18.52,19.69 16.95,22.05 19.39,23.50 16.56,23.75 16.95,26.55 15.00,24.50 13.05,26.55 13.44,23.75 10.61,23.50 13.05,22.05 11.48,19.69 14.13,20.70"/><polygon fill="#fff" points="45.00,22.90 45.40,24.16 46.64,23.69 45.91,24.79 47.05,25.47 45.73,25.58 45.91,26.89 45.00,25.93 44.09,26.89 44.27,25.58 42.95,25.47 44.09,24.79 43.36,23.69 44.60,24.16"/><polygon fill="#fff" points="45.00,3.20 45.40,4.46 46.64,3.99 45.91,5.09 47.05,5.77 45.73,5.88 45.91,7.19 45.00,6.23 44.09,7.19 44.27,5.88 42.95,5.77 44.09,5.09 43.36,3.99 44.60,4.46"/><polygon fill="#fff" points="38.60,11.20 39.00,12.46 40.24,11.99 39.51,13.09 40.65,13.77 39.33,13.88 39.51,15.19 38.60,14.23 37.69,15.19 37.87,13.88 36.55,13.77 37.69,13.09 36.96,11.99 38.20,12.46"/><polygon fill="#fff" points="51.40,9.50 51.80,10.76 53.04,10.29 52.31,11.39 53.45,12.07 52.13,12.18 52.31,13.49 51.40,12.53 50.49,13.49 50.67,12.18 49.35,12.07 50.49,11.39 49.76,10.29 51.00,10.76"/><polygon fill="#fff" points="48.30,15.35 48.61,16.18 49.49,16.21 48.80,16.76 49.03,17.61 48.30,17.12 47.57,17.61 47.80,16.76 47.11,16.21 47.99,16.18"/></symbol>
   <symbol id="menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
 </svg>
+
+<div id="loader" aria-hidden="true">
+  <svg viewBox="0 0 80 90">
+    <defs><linearGradient id="loadGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset=".5" stop-color="#6f8cff"/><stop offset="1" stop-color="#37d6ff"/></linearGradient></defs>
+    <path class="fill" d="M40 4 8 16v24c0 21 13.6 38.4 32 44 18.4-5.6 32-23 32-44V16L40 4Z"/>
+    <path class="outline" d="M40 4 8 16v24c0 21 13.6 38.4 32 44 18.4-5.6 32-23 32-44V16L40 4Z"/>
+    <path class="tick" d="m26 45 10 10 19-21"/>
+  </svg>
+</div>
+<div id="cursorGlow" aria-hidden="true"></div>
+<div id="toast" role="status"><span class="ico i-green"><svg><use href="#shield"/></svg></span><div><b>Protected</b><small>Your IP is hidden. Game on.</small></div></div>
 
 <nav id="nav">
   <div class="wrap nav-in">
@@ -465,6 +543,36 @@ footer{padding:70px 0 40px;margin-top:110px;border-top:1px solid var(--line);col
   </div>
 </section>
 
+<section id="try" style="padding-top:30px">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow rv">Try it</span>
+      <h2 class="rv d1">Hit the server. <span class="grad-text">Watch it hold.</span></h2>
+      <p class="lead rv d2">Launch a test attack and see what happens to two players in the same match: one on EnakVPN, one without it.</p>
+    </div>
+    <div class="lab rv d2">
+      <div class="lab-top">
+        <div><h3>Attack simulator</h3><p>Sized like the biggest real flood we've blocked: 435,000 packets a second.</p></div>
+        <button class="btn btn-attack" id="attackBtn"><svg><use href="#bolt"/></svg>Launch a test attack</button>
+      </div>
+      <div class="lab-chart">
+        <canvas id="labChart"></canvas>
+        <div class="lab-banner" id="labBanner">✅ Attack blocked<small>The EnakVPN player never left the match.</small></div>
+      </div>
+      <div class="lab-stats">
+        <div class="lab-stat"><b id="labSize">0</b><span>Packets a second hitting the server</span></div>
+        <div class="lab-stat"><b id="labShare">-</b><span>Blocked by the guard</span></div>
+        <div class="lab-stat"><b id="labTotal">0</b><span>Packets blocked so far</span></div>
+      </div>
+      <div class="players">
+        <div class="player good" id="pWith"><div class="ping" id="pingWith">19 ms</div><div><div class="who">With EnakVPN</div><div class="st" id="stWith">● In the match</div></div></div>
+        <div class="player good" id="pWithout"><div class="ping" id="pingWithout">21 ms</div><div><div class="who">Without protection</div><div class="st" id="stWithout">● In the match</div></div></div>
+      </div>
+      <p class="demo-note">A simulation in your browser, for illustration. No real traffic is sent anywhere.</p>
+    </div>
+  </div>
+</section>
+
 <section id="features" style="background:linear-gradient(180deg,transparent,rgba(124,92,255,.04),transparent)">
   <div class="wrap">
     <div class="center">
@@ -515,10 +623,9 @@ footer{padding:70px 0 40px;margin-top:110px;border-top:1px solid var(--line);col
             <p>Paste your key once and you're set. Every time after that, it's a single tap.</p>
             <ul><li>Choose a location or let it pick the fastest</li><li>See how many days are left on your key</li><li>Buy or renew right inside the app</li><li>Kill switch with one toggle</li></ul>
           </div>
-          <div class="shield-zone" style="padding:40px 20px">
-            <div class="shield" id="demoShield"><img src="assets/icon.png" alt=""></div>
-            <div class="state" id="demoState"><span class="dot"></span>Protected</div>
-            <div class="sub">Tap the shield to try it</div>
+          <div class="shots">
+            <img class="shot" src="assets/app-main.png" width="470" height="308" alt="The EnakVPN app, protected through London, with ping, download, upload and time">
+            <img class="shot" src="assets/app-settings.png" width="470" height="393" alt="EnakVPN settings: kill switch, themes and buttons for console setup, live traffic, uptime and more" loading="lazy">
           </div>
         </div>
       </div>
@@ -529,13 +636,7 @@ footer{padding:70px 0 40px;margin-top:110px;border-top:1px solid var(--line);col
             <p>PlayStation and Xbox players: your PC becomes a protected Wi-Fi hotspot for your console.</p>
             <ul><li>Connects to the fastest server, then shares it</li><li>Re-shares by itself after every reconnect</li><li>See every device that joins</li></ul>
           </div>
-          <div class="hot">
-            <div class="hot-row"><b>Console hotspot</b><span class="onpill">ON</span></div>
-            <div class="hot-row">Shared through<b>London (fastest)</b></div>
-            <div class="hot-row">Re-share after every reconnect<span class="sw"></span></div>
-            <div style="font-size:11.5px;letter-spacing:.1em;color:var(--dim);margin-top:14px;font-weight:600">CONNECTED DEVICES · 2</div>
-            <div class="devs"><div class="devrow">🎮 PlayStation<span class="g">● protected</span></div><div class="devrow">🎮 Xbox Series X<span class="g">● protected</span></div></div>
-          </div>
+          <div class="shots"><img class="shot" src="assets/app-hotspot.png" width="411" height="595" alt="The EnakVPN console hotspot: on, broadcasting, with a PlayStation connected" loading="lazy"></div>
         </div>
       </div>
       <div class="panel" id="p3">
@@ -566,6 +667,7 @@ footer{padding:70px 0 40px;margin-top:110px;border-top:1px solid var(--line);col
         </div>
       </div>
     </div>
+    <p class="shot-note rv">The app and hotspot pictures are real screenshots of EnakVPN. The numbers in them are a sample.</p>
   </div>
 </section>
 
@@ -596,6 +698,38 @@ footer{padding:70px 0 40px;margin-top:110px;border-top:1px solid var(--line);col
       <span class="eyebrow rv">Plans</span>
       <h2 class="rv d1">Simple pricing. <span class="grad-text">Every feature.</span></h2>
       <p class="lead rv d2">Every plan gets the full app, all three locations and the guard. The only difference is how long it lasts.</p>
+    </div>
+    <div class="quiz rv d2" id="quiz">
+      <h3>Not sure which plan? <span class="grad-text">Find yours in 3 taps.</span></h3>
+      <p class="qsub">Three quick questions and we'll point you to the right plan and location.</p>
+      <div class="qbar"><i id="qbar"></i></div>
+      <div class="qstep on" data-step="0">
+        <h4>How long do you need protection for?</h4>
+        <div class="qopts">
+          <button class="qopt" data-v="Day Pass">Just one session<small>A big match, a tournament night</small></button>
+          <button class="qopt" data-v="Weekly">About a week<small>A gaming week or an event</small></button>
+          <button class="qopt" data-v="Monthly">I play most days<small>Ongoing, month to month</small></button>
+          <button class="qopt" data-v="Yearly">I'm always online<small>Set it and forget it</small></button>
+        </div>
+      </div>
+      <div class="qstep" data-step="1">
+        <h4>What do you play on?</h4>
+        <div class="qopts">
+          <button class="qopt" data-v="pc">PC<small>Windows</small></button>
+          <button class="qopt" data-v="console">PlayStation or Xbox<small>Through the console hotspot</small></button>
+          <button class="qopt" data-v="both">Both<small>PC and console</small></button>
+        </div>
+      </div>
+      <div class="qstep" data-step="2">
+        <h4>Where do you play from?</h4>
+        <div class="qopts">
+          <button class="qopt" data-v="London">UK or Europe</button>
+          <button class="qopt" data-v="Canada">North America</button>
+          <button class="qopt" data-v="Sydney">Australia or New Zealand</button>
+          <button class="qopt" data-v="any">Somewhere else<small>The app picks the fastest</small></button>
+        </div>
+      </div>
+      <div class="qstep qresult" data-step="3" id="qresult"></div>
     </div>
     <div class="plans" id="planGrid"></div>
     <p class="all-plans rv">Prices in US dollars. Your key's time starts when it's made. Renewing adds the time to the key you already have.</p>
@@ -712,10 +846,10 @@ document.getElementById("planGrid").innerHTML = PLANS.map((p, i) => {
   const perDay = p.price / p.days;
   const save = Math.round((1 - perDay / dayRate) * 100);
   const [whole, cents] = p.price.toFixed(2).split(".");
-  return `<div class="plan rv d${i % 4}${p.best ? " hi" : ""}">
+  return `<div class="plan rv d${i % 4}${p.best ? " hi" : ""}" data-plan="${p.name}">
     ${p.best ? '<span class="ribbon">Best value</span>' : ""}
     <h3>${p.name}</h3>
-    <div class="price"><sup>$</sup>${whole}<span style="font-size:22px">.${cents}</span></div>
+    <div class="price"><sup>$</sup><span data-count="${whole}">0</span><span style="font-size:22px">.${cents}</span></div>
     <div class="per">${p.days === 1 ? "for 24 hours" : `${p.days} days · $${perDay.toFixed(2)} a day`}</div>
     ${save > 0 ? `<span class="save">Save ${save}%</span>` : '<span class="save" style="visibility:hidden">-</span>'}
     <ul>
@@ -768,13 +902,20 @@ function shieldToggle(shield, state, sub){
       setTimeout(() => {
         shield.classList.remove("off"); state.className = "state"; state.innerHTML = '<span class="dot"></span>Protected';
         if (sub) sub.textContent = "Your game traffic goes through " + currentLoc;
+        toast("Protected through " + currentLoc, "Your IP is hidden. Game on.");
       }, 900);
     }
   });
 }
+let toastTimer;
+function toast(title, text){
+  const t = document.getElementById("toast");
+  t.querySelector("b").textContent = title; t.querySelector("small").textContent = text;
+  t.classList.add("on"); clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("on"), 2600);
+}
 let currentLoc = "London";
 shieldToggle(document.getElementById("heroShield"), document.getElementById("heroState"), document.getElementById("heroSub"));
-shieldToggle(document.getElementById("demoShield"), document.getElementById("demoState"));
 document.querySelectorAll("#heroLocs button").forEach(b => b.onclick = () => {
   document.querySelectorAll("#heroLocs button").forEach(x => x.classList.remove("on"));
   b.classList.add("on"); currentLoc = b.textContent;
@@ -838,6 +979,147 @@ setInterval(() => {
   for (let k = 0; k < 40; k++) next();
   draw();
   setInterval(() => { next(); draw(); }, 280);
+})();
+
+// Loader: the shield draws itself, then the page appears
+(function(){
+  const loader = document.getElementById("loader");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hide = () => loader.classList.add("done");
+  if (still) return hide();
+  addEventListener("load", () => setTimeout(hide, 1300));
+  setTimeout(hide, 2600);                       // never stay up, even if an image is slow
+})();
+
+// A soft glow that follows the cursor (mouse and trackpad only)
+(function(){
+  if (!matchMedia("(pointer:fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const g = document.getElementById("cursorGlow");
+  let x = innerWidth / 2, y = innerHeight / 2, tx = x, ty = y;
+  addEventListener("pointermove", e => { tx = e.clientX; ty = e.clientY; g.style.opacity = 1; }, {passive:true});
+  document.addEventListener("pointerleave", () => g.style.opacity = 0);
+  (function follow(){ x += (tx - x) * .14; y += (ty - y) * .14; g.style.transform = `translate(${x}px,${y}px)`; requestAnimationFrame(follow); })();
+})();
+
+// "Which plan is right for me?"
+(function(){
+  const quiz = document.getElementById("quiz"), steps = quiz.querySelectorAll(".qstep"), bar = document.getElementById("qbar");
+  const picks = [];
+  function show(n){ steps.forEach(s => s.classList.toggle("on", +s.dataset.step === n)); bar.style.width = (n / 3 * 100) + "%"; }
+  quiz.querySelectorAll(".qopt").forEach(b => b.onclick = () => {
+    const step = +b.closest(".qstep").dataset.step; picks[step] = b.dataset.v;
+    if (step < 2) return show(step + 1);
+    const [planName, device, place] = picks, plan = PLANS.find(p => p.name === planName);
+    const where = place === "any" ? "the fastest location (the app picks it for you)" : place;
+    const deviceTip = device === "pc" ? "Install the app on your PC and tap the shield."
+      : device === "console" ? "Turn on the console hotspot in the app and join it from your PlayStation or Xbox."
+      : "Use it on your PC, and share it to your console with the hotspot.";
+    const yearly = planName === "Yearly" ? " That's just $0.27 a day." : "";
+    document.getElementById("qresult").innerHTML = `
+      <div class="eyebrow" style="justify-content:center">Your match</div>
+      <div class="big grad-text">${plan.name} · $${plan.price.toFixed(2)}</div>
+      <p>${plan.days === 1 ? "24 hours" : plan.days + " days"} of protection, connecting through ${where}.${yearly} ${deviceTip}</p>
+      <div class="hero-ctas"><a class="btn btn-primary" href="${DISCORD}" target="_blank" rel="noopener"><svg><use href="#shield"/></svg>Get ${plan.name}</a>
+      <a class="btn btn-ghost" href="#planGrid" id="seePlan">See all plans</a></div>
+      <button class="qback" id="qagain">↺ Start again</button>`;
+    show(3);
+    document.getElementById("qagain").onclick = () => { picks.length = 0; show(0); };
+    document.querySelectorAll(".plan").forEach(card => card.style.outline = card.dataset.plan === plan.name ? "2px solid rgba(55,214,255,.8)" : "");
+  });
+})();
+
+// Attack simulator: a flood like the biggest real one, blocked by the guard; two players compared
+(function(){
+  const canvas = document.getElementById("labChart"), g = canvas.getContext("2d"), btn = document.getElementById("attackBtn");
+  const $ = id => document.getElementById(id);
+  const N = 120, TICK = 100;                    // 12 seconds on screen, 10 readings a second
+  let inc = Array(N).fill(0), blk = Array(N).fill(0), marks = [], running = false, t = 0, total = 0, timer = null;
+  let W = 0, H = 0, ratio = 1;
+  function size(){
+    ratio = devicePixelRatio || 1; W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = W * ratio; canvas.height = H * ratio; g.setTransform(ratio, 0, 0, ratio, 0, 0); draw();
+  }
+  const calm = () => 900 + Math.random() * 600;
+  function sample(){
+    // time in seconds since the start: 1 s calm, a ramp, a big spike, then a long flood, then it stops at 9.5 s
+    const s = t / 10;
+    if (!running || s < 1) return [calm(), 0];
+    if (s > 9.5) return [calm(), 0];
+    let v;
+    if (s < 1.6) v = 40000 + (s - 1) * 300000;
+    else if (s < 3.2) v = 120000 + Math.random() * 30000;
+    else if (s < 4.2) v = 300000 + Math.sin((s - 3.2) * Math.PI) * 135000;
+    else v = 95000 + Math.sin(s * 3) * 12000 + Math.random() * 15000;
+    const guard = s >= 1.3;                       // the guard is in within a few tenths of a second
+    return [v, guard ? v * (0.985 + Math.random() * .012) : v * .25];
+  }
+  function fmt(n){ return n >= 1e6 ? (n / 1e6).toFixed(2) + "M" : n >= 1000 ? Math.round(n / 1000) + "K" : Math.round(n) + ""; }
+  function draw(){
+    if (!W) return;
+    g.clearRect(0, 0, W, H);
+    const top = 500000, pad = 28, y = v => H - pad - Math.min(v, top) / top * (H - pad - 14), x = i => 46 + i * (W - 56) / (N - 1);
+    g.font = "12px Segoe UI, system-ui, sans-serif"; g.fillStyle = "#6b7188"; g.textAlign = "right";
+    for (let v = 0; v <= top; v += 100000) {
+      g.strokeStyle = "rgba(255,255,255,.06)"; g.beginPath(); g.moveTo(46, y(v)); g.lineTo(W - 10, y(v)); g.stroke();
+      g.fillText(fmt(v), 40, y(v) + 4);
+    }
+    const area = (arr, fill) => { g.beginPath(); g.moveTo(x(0), y(0)); arr.forEach((v, i) => g.lineTo(x(i), y(v))); g.lineTo(x(N - 1), y(0)); g.closePath(); g.fillStyle = fill; g.fill(); };
+    const line = (arr, col) => { g.beginPath(); arr.forEach((v, i) => i ? g.lineTo(x(i), y(v)) : g.moveTo(x(i), y(v))); g.strokeStyle = col; g.lineWidth = 2.5; g.lineJoin = "round"; g.stroke(); };
+    area(inc, "rgba(237,66,69,.16)"); area(blk, "rgba(87,242,135,.22)"); line(blk, "#57f287"); line(inc, "#ed4245");
+    g.textAlign = "left"; g.font = "600 13px Segoe UI, system-ui, sans-serif";
+    marks.forEach(m => {
+      if (m.i < 0) return;
+      const px = x(m.i); g.setLineDash([5, 5]); g.strokeStyle = m.col; g.lineWidth = 2; g.beginPath(); g.moveTo(px, 24); g.lineTo(px, H - pad); g.stroke(); g.setLineDash([]);
+      const w = g.measureText(m.label).width; g.fillStyle = m.col; g.fillText(m.label, px + 8 + w > W ? px - 8 - w : px + 8, m.row);
+    });
+    g.fillStyle = "#9aa1b6"; g.font = "12px Segoe UI, system-ui, sans-serif";
+    g.fillText("■", 50, 16); g.fillStyle = "#ed4245"; g.fillText("■", 50, 16);
+    g.fillStyle = "#9aa1b6"; g.fillText(" Incoming", 60, 16);
+    g.fillStyle = "#57f287"; g.fillText("■", 130, 16); g.fillStyle = "#9aa1b6"; g.fillText(" Blocked by the guard", 140, 16);
+  }
+  function player(id, ping, state, cls){
+    $("ping" + id).textContent = ping; $("st" + id).textContent = state;
+    $("p" + id).className = "player " + cls;
+  }
+  function step(){
+    const [i, b] = sample(), s = t / 10;
+    inc.push(i); blk.push(b); inc.shift(); blk.shift(); marks.forEach(m => m.i--);
+    if (running) {
+      if (t === 10) marks.push({i: N - 1, col: "#faa61a", label: "Attack started", row: 34});
+      if (t === 13) marks.push({i: N - 1, col: "#58aaff", label: "Guard stepped in", row: 54});
+      total += b / 10;
+      $("labSize").textContent = s >= 1 && s <= 9.5 ? Math.round(i).toLocaleString("en-US") : "0";
+      $("labShare").textContent = s >= 1.3 && s <= 9.5 ? (b / i * 100).toFixed(1) + "%" : s >= 1 && s <= 9.5 ? "..." : "-";
+      $("labTotal").textContent = Math.round(total).toLocaleString("en-US");
+      const jitter = Math.round(18 + Math.random() * 4);
+      player("With", jitter + " ms", s >= 1 && s <= 9.5 ? "● In the match · attack blocked" : "● In the match", "good");
+      if (s < 1) player("Without", Math.round(20 + Math.random() * 4) + " ms", "● In the match", "good");
+      else if (s < 1.8) player("Without", Math.round(80 + (s - 1) * 900) + " ms", "▲ Lagging badly", "warn");
+      else if (s < 2.4) player("Without", "999+ ms", "▲ Connection failing", "warn");
+      else player("Without", "—", "✕ Disconnected. Booted from the match", "bad");
+      if (s >= 11) { finish(); }
+      t++;
+    } else {
+      player("With", Math.round(18 + Math.random() * 4) + " ms", "● In the match", "good");
+    }
+    draw();
+  }
+  function finish(){
+    running = false;
+    $("labBanner").classList.add("on"); setTimeout(() => $("labBanner").classList.remove("on"), 3800);
+    btn.disabled = false; btn.innerHTML = '<svg><use href="#bolt"/></svg>Launch another attack';
+  }
+  btn.onclick = () => {
+    if (running) return;
+    running = true; t = 0; total = 0; marks = [];
+    $("labBanner").classList.remove("on");
+    btn.disabled = true; btn.innerHTML = '<svg><use href="#bolt"/></svg>Attack in progress…';
+    player("Without", "21 ms", "● In the match", "good");
+  };
+  addEventListener("resize", size);
+  size();
+  for (let k = 0; k < N; k++) { inc.push(calm()); inc.shift(); }
+  timer = setInterval(step, TICK);
 })();
 
 // A dotted world map, drawn from a tiny outline of the continents
