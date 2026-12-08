@@ -219,6 +219,18 @@ nav.scrolled{background:rgba(7,8,13,.78);backdrop-filter:blur(14px);border-color
 .flag{flex:none;width:68px;height:34px;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 10px 24px -12px rgba(0,0,0,.8)}
 .mini-flag{width:24px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:7px;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
 .loc b{display:block;font-size:17px}.loc small{color:var(--muted)}
+.loc{position:relative}
+.loc .lp{margin-left:auto;text-align:right;flex:none}
+.loc .lp b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--muted)}
+.loc .lp small{display:block;font-size:11.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.loc .lp.good b{color:var(--green)}.loc .lp.ok b{color:var(--cyan)}.loc .lp.meh b{color:var(--amber)}.loc .lp.far b{color:#ff7a7c}
+.loc .lp.wait b{animation:blink 1s infinite}@keyframes blink{50%{opacity:.35}}
+.loc.best{border-color:rgba(87,242,135,.55);box-shadow:0 0 0 1px rgba(87,242,135,.25),0 18px 40px -22px rgba(87,242,135,.55)}
+.loc .bestchip{position:absolute;top:-11px;left:18px;background:var(--green);color:#06210f;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:99px;display:none}
+.loc.best .bestchip{display:block}
+.pingbar{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:28px;color:var(--muted);font-size:14.5px}
+.pingbar button{background:none;border:1px solid var(--line2);color:var(--text);border-radius:99px;padding:6px 14px;font:600 13px inherit;cursor:pointer}
+.pingbar button:hover{border-color:rgba(124,92,255,.7)}.pingbar button:disabled{opacity:.5;cursor:default}
 @media(max-width:760px){.loc-cards{grid-template-columns:1fr}.city .tag{display:none}}
 
 /* Plans */
@@ -689,10 +701,11 @@ footer{padding:70px 0 40px;margin-top:110px;border-top:1px solid var(--line);col
       <div class="city" style="left:29.5%;top:24.8%"><div class="pin"></div><div class="tag"><b><svg class="mini-flag" aria-hidden="true"><use href="#flag-ca"/></svg>Canada</b><small>● guarded</small></div></div>
       <div class="city" style="left:92%;top:68.8%"><div class="pin"></div><div class="tag"><b><svg class="mini-flag" aria-hidden="true"><use href="#flag-au"/></svg>Sydney</b><small>● guarded</small></div></div>
     </div>
+    <div class="pingbar rv"><span id="pingNote">Your ping to each location, measured live from where you are now</span><button id="pingAgain" disabled>↻ Test again</button></div>
     <div class="loc-cards">
-      <div class="loc rv"><svg class="flag" role="img" aria-label="UK flag"><use href="#flag-uk"/></svg><div><b>London</b><small>Best for the UK and Europe</small></div></div>
-      <div class="loc rv d1"><svg class="flag" role="img" aria-label="CA flag"><use href="#flag-ca"/></svg><div><b>Canada</b><small>Best for North America</small></div></div>
-      <div class="loc rv d2"><svg class="flag" role="img" aria-label="AU flag"><use href="#flag-au"/></svg><div><b>Sydney</b><small>Best for Australia and New Zealand</small></div></div>
+      <div class="loc rv" data-loc="London"><span class="bestchip">Best for you</span><svg class="flag" role="img" aria-label="UK flag"><use href="#flag-uk"/></svg><div><b>London</b><small>Best for the UK and Europe</small></div><div class="lp wait"><b>…</b><small>your ping</small></div></div>
+      <div class="loc rv d1" data-loc="Canada"><span class="bestchip">Best for you</span><svg class="flag" role="img" aria-label="CA flag"><use href="#flag-ca"/></svg><div><b>Canada</b><small>Best for North America</small></div><div class="lp wait"><b>…</b><small>your ping</small></div></div>
+      <div class="loc rv d2" data-loc="Sydney"><span class="bestchip">Best for you</span><svg class="flag" role="img" aria-label="AU flag"><use href="#flag-au"/></svg><div><b>Sydney</b><small>Best for Australia and New Zealand</small></div><div class="lp wait"><b>…</b><small>your ping</small></div></div>
     </div>
   </div>
 </section>
@@ -1152,6 +1165,50 @@ fetch("records.json", {cache: "no-store"}).then(r => r.ok ? r.json() : null).the
   size();
   for (let k = 0; k < N; k++) { inc.push(calm()); inc.shift(); }
   timer = setInterval(step, TICK);
+})();
+
+// Your ping to each location, from this browser to the real servers. A browser cannot send a true ping, so it times
+// opening a secure connection to each server's key port; that takes two round trips, so half of it is the ping. The
+// tries are spaced out and one location is measured at a time (tries that overlap can be cut short by the browser and
+// come out far too low), and the middle of three tries is shown, so one odd try never decides the number.
+(function(){
+  const SERVERS = {London: "51.77.226.195", Canada: "66.70.198.235", Sydney: "51.161.177.40"};
+  const TRIES = 3, GAP = 300;
+  const cards = [...document.querySelectorAll(".loc[data-loc]")], again = document.getElementById("pingAgain");
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  async function once(host){
+    const t = performance.now();
+    try { await fetch(`https://${host}:8443/ping?${Math.random()}`, {mode: "no-cors", cache: "no-store", credentials: "omit"}); }
+    catch (e) {}                                  // expected: the browser stops once it has seen the server's answer
+    return performance.now() - t;
+  }
+  async function measure(host){
+    const times = [];
+    for (let i = 0; i < TRIES; i++) { times.push(await once(host)); await sleep(GAP); }
+    times.sort((a, b) => a - b);
+    const middle = times[Math.floor(times.length / 2)];
+    return middle < 8000 ? Math.max(1, Math.round(middle / 2)) : null;
+  }
+  function show(card, ms){
+    const box = card.querySelector(".lp");
+    box.className = "lp " + (ms == null ? "far" : ms <= 60 ? "good" : ms <= 120 ? "ok" : ms <= 200 ? "meh" : "far");
+    box.querySelector("b").textContent = ms == null ? "No answer" : ms + " ms";
+  }
+  async function run(){
+    again.disabled = true;
+    cards.forEach(c => { c.classList.remove("best"); const b = c.querySelector(".lp"); b.className = "lp wait"; b.querySelector("b").textContent = "…"; });
+    const results = [];
+    for (const c of cards) { const ms = await measure(SERVERS[c.dataset.loc]); show(c, ms); results.push([c, ms]); }
+    const answered = results.filter(([, ms]) => ms != null).sort((a, b) => a[1] - b[1]);
+    if (answered.length) answered[0][0].classList.add("best");
+    document.getElementById("pingNote").textContent = answered.length
+      ? `Your ping from where you are now. Lowest: ${answered[0][0].dataset.loc}, ${answered[0][1]} ms`
+      : "Could not measure your ping from this network right now";
+    again.disabled = false;
+  }
+  again.onclick = run;
+  const watch = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { watch.disconnect(); run(); } }, {rootMargin: "200px"});
+  watch.observe(document.getElementById("locations"));
 })();
 
 // A dotted world map, drawn from a tiny outline of the continents
