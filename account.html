@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My account · EnakVPN</title>
+<meta name="description" content="Check your EnakVPN key: days left, your locations and your live ping.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07080d">
+<link rel="icon" href="assets/icon.png">
+<style>
+:root{
+  --bg:#07080d; --card:#10131d; --card2:#151926; --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.12);
+  --text:#e9ebf3; --muted:#9aa1b6; --dim:#6b7188;
+  --violet:#7c5cff; --blue:#6f8cff; --cyan:#37d6ff; --red:#ed4245; --green:#57f287; --amber:#faa61a;
+  --grad:linear-gradient(135deg,#7c5cff 0%,#6f8cff 45%,#37d6ff 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(600px 380px at 20% 0%,rgba(124,92,255,.22),transparent 70%),radial-gradient(520px 340px at 85% 10%,rgba(55,214,255,.12),transparent 70%);pointer-events:none}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px;position:relative}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
+.logo img{width:30px;height:30px}
+.back{color:var(--muted);font-size:14.5px}.back:hover{color:var(--text)}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.12;letter-spacing:-.02em;margin:36px 0 10px}
+.lead{color:var(--muted);font-size:17px;margin-bottom:28px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 20px;border-radius:12px;font:600 15px inherit;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s,opacity .2s;color:var(--text)}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 30px -8px rgba(124,92,255,.65)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.04);border-color:var(--line2)}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.btn:disabled{opacity:.55;cursor:default;transform:none}
+.btn svg{width:18px;height:18px}
+label.small{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.keyrow{display:flex;gap:10px}
+.field{flex:1;display:flex;align-items:center;background:#0a0c14;border:1px solid var(--line2);border-radius:12px;transition:border-color .2s}
+.field:focus-within{border-color:rgba(124,92,255,.7)}
+.field input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font:600 16px ui-monospace,Consolas,monospace;letter-spacing:.06em;padding:13px 14px;text-transform:uppercase}
+.field input::placeholder{color:var(--dim);letter-spacing:.06em}
+.eye{background:none;border:0;color:var(--dim);cursor:pointer;padding:0 12px;display:flex}.eye:hover{color:var(--text)}
+.eye svg{width:20px;height:20px}
+.opts{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--muted)}
+.opts label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.opts input{accent-color:var(--violet);width:16px;height:16px}
+.msg{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:14.5px;display:none}
+.msg.show{display:block}
+.msg.err{background:rgba(237,66,69,.09);border:1px solid rgba(237,66,69,.35);color:#ffb3b4}
+.msg.info{background:rgba(111,140,255,.08);border:1px solid rgba(111,140,255,.3);color:#c6d0ff}
+#result{display:none;margin-top:22px}
+#result.show{display:block;animation:up .45s ease}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:99px;font-weight:700;font-size:14px}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.b-active{background:rgba(87,242,135,.12);color:var(--green)}
+.b-expired{background:rgba(237,66,69,.12);color:#ff6b6e}
+.b-paused{background:rgba(250,166,26,.12);color:var(--amber)}
+.b-revoked{background:rgba(237,66,69,.12);color:#ff6b6e}
+.keyshow{font:600 14px ui-monospace,Consolas,monospace;color:var(--dim);margin-top:8px;letter-spacing:.05em}
+.big{display:flex;align-items:baseline;gap:10px;margin:18px 0 4px}
+.big b{font-size:64px;line-height:1;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.big span{color:var(--muted);font-size:18px}
+.count{font-variant-numeric:tabular-nums;color:var(--muted);font-size:15px}
+.count em{font-style:normal;color:var(--text);font-weight:700}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden;margin:16px 0 6px}
+.bar i{display:block;height:100%;background:var(--grad);border-radius:99px;transition:width 1s ease}
+.bar.low i{background:linear-gradient(90deg,#faa61a,#ed4245)}
+.sub{font-size:13.5px;color:var(--dim)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.keyrow{flex-direction:column}.big b{font-size:52px}}
+h3{font-size:16px;margin-bottom:12px;display:flex;align-items:center;gap:9px}
+h3 svg{width:18px;height:18px;color:var(--cyan)}
+.loc{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.025);border:1px solid var(--line);margin-bottom:8px}
+.loc:last-child{margin-bottom:0}
+.flag{width:30px;height:20px;border-radius:4px;flex:none;overflow:hidden}
+.loc b{flex:1;font-size:15px}
+.loc .ms{font-weight:700;font-variant-numeric:tabular-nums;font-size:14.5px}
+.loc.off{opacity:.45}.loc.off .ms{font-weight:500;color:var(--dim);font-size:13px}
+.good{color:var(--green)}.ok{color:var(--amber)}.bad{color:#ff6b6e}.wait{color:var(--dim)}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row:last-child{border-bottom:0}
+.row span{color:var(--muted);flex:1}
+.row b{font-weight:600;text-align:right}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.steps{counter-reset:s;list-style:none}
+.steps li{counter-increment:s;display:flex;gap:12px;padding:7px 0;color:var(--muted);font-size:15px}
+.steps li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:rgba(124,92,255,.18);color:#c9bcff;font:700 13px/24px inherit;text-align:center}
+.steps b{color:var(--text)}
+.note{display:flex;gap:10px;align-items:flex-start;margin:22px 0 60px;color:var(--dim);font-size:13.5px}
+.note svg{width:16px;height:16px;flex:none;margin-top:3px}
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.alert{margin-top:16px;padding:12px 14px;border-radius:12px;font-size:14.5px}
+.alert.warn{background:rgba(250,166,26,.08);border:1px solid rgba(250,166,26,.3);color:#ffd894}
+.alert.bad{background:rgba(237,66,69,.08);border:1px solid rgba(237,66,69,.3);color:#ffb3b4}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M16 7l3 3M14 9l2 2"/></g></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></g></symbol>
+  <symbol id="pc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></g></symbol>
+  <symbol id="discord" viewBox="0 0 24 24"><path fill="currentColor" d="M19.6 5.3A16.5 16.5 0 0 0 15.5 4l-.5 1a15 15 0 0 0-6 0l-.5-1a16.5 16.5 0 0 0-4.1 1.3C1.8 9.2 1.1 13 1.4 16.7a16.6 16.6 0 0 0 5 2.5l1.1-1.7a10.7 10.7 0 0 1-1.7-.8l.4-.3a11.8 11.8 0 0 0 11.6 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.7a16.6 16.6 0 0 0 5-2.5c.4-4.3-.7-8-3-11.4zM8.6 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.8 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></symbol>
+  <symbol id="refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></g></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></g></symbol>
+  <symbol id="flag-uk" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><clipPath id="uks"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="ukt"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#uks)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#ukt)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></symbol>
+  <symbol id="flag-ca" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#fff"/><rect width="15" height="30" fill="#d52b1e"/><rect x="45" width="15" height="30" fill="#d52b1e"/><path d="M30 6l1.6 3.2 2.2-.8-.9 5 2.6-2.4.6 1.6 2.8-.5-.9 2.9 1.2.6-4.4 3.5.5 1.6-4.3-.6V24h-1V20.1l-4.3.6.5-1.6-4.4-3.5 1.2-.6-.9-2.9 2.8.5.6-1.6 2.6 2.4-.9-5 2.2.8z" fill="#d52b1e"/></symbol>
+  <symbol id="flag-au" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><g transform="scale(.5)"><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" stroke="#C8102E" stroke-width="3"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g><g fill="#fff"><circle cx="15" cy="23" r="3"/><circle cx="45" cy="6" r="1.4"/><circle cx="39" cy="13" r="1.4"/><circle cx="51" cy="12" r="1.4"/><circle cx="45" cy="25" r="1.6"/><circle cx="48" cy="17" r=".8"/></g></symbol>
+</svg>
+
+<div class="wrap">
+  <nav>
+    <a href="index.html" class="logo"><img src="assets/icon.png" alt="">EnakVPN</a>
+    <a class="back" href="index.html">← Back to the site</a>
+  </nav>
+
+  <h1>My <span class="grad-text">account</span></h1>
+  <p class="lead">Enter your key to see how long it has left, which locations it unlocks and your live ping to each one.</p>
+
+  <form class="card" id="form" autocomplete="off">
+    <label class="small" for="key">Your key</label>
+    <div class="keyrow">
+      <div class="field">
+        <input id="key" type="password" placeholder="ENAK-XXXXX-XXXXX-XXXXX-XXXXX" spellcheck="false" maxlength="40" aria-label="Your EnakVPN key">
+        <button class="eye" type="button" id="eyeBtn" aria-label="Show or hide the key"><svg><use href="#eye"/></svg></button>
+      </div>
+      <button class="btn btn-primary" id="go" type="submit"><svg><use href="#i-key"/></svg>Check my key</button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="remember"> Remember my key on this device</label>
+      <span>Your key is only ever sent to EnakVPN.</span>
+    </div>
+    <div class="msg" id="msg"></div>
+  </form>
+
+  <div id="result">
+    <div class="card">
+      <div class="top">
+        <div>
+          <span class="badge" id="badge">Active</span>
+          <div class="keyshow" id="keyShow"></div>
+        </div>
+        <button class="btn btn-ghost" id="refreshBtn" type="button"><svg><use href="#refresh"/></svg>Refresh</button>
+      </div>
+      <div class="big"><b id="days">0</b><span id="daysWord">days left</span></div>
+      <div class="count" id="count"></div>
+      <div class="bar" id="bar"><i id="barFill" style="width:0"></i></div>
+      <div class="sub" id="until"></div>
+      <div id="alert"></div>
+      <div class="actions">
+        <a class="btn btn-primary" id="renew" href="index.html#plans">Renew or add time</a>
+        <a class="btn btn-ghost" href="https://discord.gg/WjhGEk3GKt" target="_blank" rel="noopener"><svg><use href="#discord"/></svg>Get help on Discord</a>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3><svg><use href="#globe"/></svg>Your locations and live ping</h3>
+        <div id="locs"></div>
+        <div class="sub" id="pingNote" style="margin-top:10px">Measured from where you are now.</div>
+      </div>
+      <div class="card">
+        <h3><svg><use href="#pc"/></svg>Your key</h3>
+        <div class="row"><span>Status</span><b id="sState">Active</b></div>
+        <div class="row"><span>Runs out</span><b id="sEnds">-</b></div>
+        <div class="row"><span>Locations</span><b id="sCount">-</b></div>
+        <div class="row"><span>Device</span><b id="sDevice">-</b></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3><svg><use href="#i-key"/></svg>Getting started</h3>
+      <ol class="steps">
+        <li><span><b>Download the app</b> from #download on our Discord.</span></li>
+        <li><span><b>Paste your key</b> into the app when it asks.</span></li>
+        <li><span><b>Tap the shield</b>, pick a location, and you're protected.</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="note"><svg><use href="#lock"/></svg><span>This page only reads your key's details. It can't change anything, and it never shows anything about your PC or connection. Keep your key private: anyone with it can see this page.</span></div>
+</div>
+
+<script>
+(() => {
+  // Where the page asks about a key. The address stays inside this code; the page never shows it.
+  const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const API = LOCAL ? "/account" : "https://51.77.226.195/account";
+  const SERVERS = {London: "51.77.226.195", Canada: "66.70.198.235", Sydney: "51.161.177.40"};
+  const FLAGS = {London: "flag-uk", Canada: "flag-ca", Sydney: "flag-au"};
+  const PLACES = {London: "London", Canada: "Canada", Sydney: "Sydney"};
+  const STATES = {
+    active: ["Active", "b-active"], expired: ["Expired", "b-expired"],
+    paused: ["Paused", "b-paused"], revoked: ["Cancelled", "b-revoked"]};
+  const SAVED = "enak-account-key";
+
+  const $ = id => document.getElementById(id);
+  const form = $("form"), input = $("key"), go = $("go"), msg = $("msg"), result = $("result");
+  let current = null, ticker = null, busy = false;
+
+  function say(text, kind = "err") { msg.className = "msg show " + kind; msg.textContent = text; }
+  function quiet() { msg.className = "msg"; }
+  function tidy(v) { return v.toUpperCase().replace(/\s+/g, ""); }
+  function masked(k) { return k.slice(0, 10) + "-•••••-" + k.slice(-5); }
+
+  $("eyeBtn").onclick = () => { input.type = input.type === "password" ? "text" : "password"; input.focus(); };
+  input.addEventListener("input", () => {
+    const at = input.selectionStart, before = input.value;
+    input.value = tidy(before);
+    if (input.value !== before) input.setSelectionRange(at, at);
+  });
+
+  async function check(key) {
+    if (busy) return;
+    if (!/^ENAK(-[A-Z0-9]{5}){4}$/.test(key)) { say("That doesn't look like an EnakVPN key. It looks like ENAK-XXXXX-XXXXX-XXXXX-XXXXX."); return; }
+    busy = true; go.disabled = true; go.innerHTML = '<span class="spin"></span>Checking…'; quiet();
+    try {
+      const reply = await fetch(API, {method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({key}), cache: "no-store", credentials: "omit"});
+      const data = await reply.json().catch(() => ({}));
+      if (!reply.ok) { say(data.error || "Something went wrong. Please try again."); return; }
+      if ($("remember").checked) localStorage.setItem(SAVED, key); else localStorage.removeItem(SAVED);
+      current = {key, data, at: Date.now()};
+      show();
+    } catch (e) {
+      say("We can't reach the account check right now. Your VPN is not affected. Please try again in a minute.", "info");
+    } finally {
+      busy = false; go.disabled = false; go.innerHTML = '<svg><use href="#i-key"/></svg>Check my key';
+    }
+  }
+
+  function show() {
+    const {key, data} = current;
+    const [word, cls] = STATES[data.state] || ["Unknown", "b-paused"];
+    $("badge").textContent = word; $("badge").className = "badge " + cls;
+    $("keyShow").textContent = masked(key);
+    $("sState").textContent = word;
+    const ends = new Date(data.expires * 1000);
+    const endText = ends.toLocaleDateString(undefined, {day: "numeric", month: "long", year: "numeric"}) + ", " +
+                    ends.toLocaleTimeString(undefined, {hour: "2-digit", minute: "2-digit"});
+    $("sEnds").textContent = endText;
+    $("until").textContent = (data.state === "expired" ? "Ran out on " : "Runs out on ") + endText;
+    $("sDevice").textContent = data.linked ? "Linked to your PC" : "Not used yet";
+    const all = !data.locations.length, mine = all ? Object.keys(SERVERS) : data.locations;
+    $("sCount").textContent = all ? "All locations" : mine.length + " of " + Object.keys(SERVERS).length;
+    const alert = $("alert");
+    alert.innerHTML = "";
+    const note = (text, kind) => { const d = document.createElement("div"); d.className = "alert " + kind; d.textContent = text; alert.append(d); };
+    if (data.state === "expired") note("Your key has run out. Renew it to get protected again; your key stays the same.", "bad");
+    else if (data.state === "paused") note("Your key is paused, so it won't connect right now. Ask us on Discord if you're not sure why.", "warn");
+    else if (data.state === "revoked") note("This key has been cancelled and can't be used. Contact us on Discord if you think this is a mistake.", "bad");
+    else if (data.days < 3) note("Your key runs out soon. Renew now so you're not left unprotected mid-game.", "warn");
+    $("renew").style.display = data.state === "revoked" ? "none" : "";
+    clearInterval(ticker); tick(); ticker = setInterval(tick, 1000);
+    drawLocations(mine);
+    result.classList.add("show");
+    result.scrollIntoView({behavior: "smooth", block: "start"});
+  }
+
+  function tick() {
+    const left = Math.max(0, current.data.expires * 1000 - Date.now());
+    const d = Math.floor(left / 864e5), h = Math.floor(left / 36e5) % 24, m = Math.floor(left / 6e4) % 60, s = Math.floor(left / 1e3) % 60;
+    $("days").textContent = d;
+    $("daysWord").textContent = d === 1 ? "day left" : "days left";
+    $("count").innerHTML = left && current.data.state !== "revoked"
+      ? `<em>${d}</em>d <em>${h}</em>h <em>${String(m).padStart(2, "0")}</em>m <em>${String(s).padStart(2, "0")}</em>s to go`
+      : "No time left on this key";
+    const pct = Math.min(100, left / (30 * 864e5) * 100);           // a month's worth fills the bar
+    $("barFill").style.width = pct + "%";
+    $("bar").classList.toggle("low", d < 3);
+    if (!left) clearInterval(ticker);
+  }
+
+  // Ping, the same way as the main page: time opening a secure connection to each server, twice the round trip.
+  async function measure(host) {
+    const times = [];
+    for (let i = 0; i < 3; i++) {
+      const t = performance.now();
+      try { await fetch(`https://${host}:8443/ping?${Math.random()}`, {mode: "no-cors", cache: "no-store", credentials: "omit"}); }
+      catch (e) { /* a refused certificate still tells us how long the trip took */ }
+      const ms = performance.now() - t;
+      if (ms < 4000) times.push(ms / 2);
+      await new Promise(r => setTimeout(r, 250));
+    }
+    if (!times.length) return null;
+    times.sort((a, b) => a - b);
+    return Math.max(1, Math.round(times[Math.floor(times.length / 2)]));
+  }
+
+  async function drawLocations(mine) {
+    const box = $("locs");
+    box.innerHTML = "";
+    const rows = {};
+    for (const place of Object.keys(SERVERS)) {
+      const on = mine.includes(place);
+      const row = document.createElement("div");
+      row.className = "loc" + (on ? "" : " off");
+      row.innerHTML = `<svg class="flag"><use href="#${FLAGS[place]}"/></svg><b></b><span class="ms ${on ? "wait" : ""}"></span>`;
+      row.querySelector("b").textContent = PLACES[place];
+      row.querySelector(".ms").textContent = on ? "…" : "Not in your key";
+      box.append(row); rows[place] = row;
+    }
+    let best = null;
+    for (const place of mine) {
+      if (!SERVERS[place]) continue;
+      const ms = await measure(SERVERS[place]);
+      const cell = rows[place].querySelector(".ms");
+      if (ms == null) { cell.className = "ms bad"; cell.textContent = "No reply"; continue; }
+      cell.className = "ms " + (ms < 60 ? "good" : ms < 130 ? "ok" : "bad");
+      cell.textContent = ms + " ms";
+      if (!best || ms < best[1]) best = [place, ms];
+    }
+    $("pingNote").textContent = best ? `Measured from where you are now. Best for you: ${PLACES[best[0]]}.`
+                                     : "Couldn't measure your ping from this network right now.";
+  }
+
+  form.addEventListener("submit", e => { e.preventDefault(); check(tidy(input.value)); });
+  $("refreshBtn").onclick = () => current && check(current.key);
+  $("remember").onchange = e => { if (!e.target.checked) localStorage.removeItem(SAVED); };
+
+  const saved = localStorage.getItem(SAVED);
+  if (saved) { input.value = saved; $("remember").checked = true; check(saved); }
+})();
+</script>
+</body>
+</html>
