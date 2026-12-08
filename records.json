@@ -1,4 +1,19 @@
 {
-  "pps": {"pps": 1050008, "mbps": 855.2, "place": "Sydney", "when": "2026-12-07"},
-  "mbps": {"pps": 118545, "mbps": 1140.1, "place": "London", "when": "2026-12-07"}
+  "pps": {
+    "pps": 1050008,
+    "mbps": 855.2,
+    "place": "Sydney",
+    "when": "2026-12-07"
+  },
+  "mbps": {
+    "pps": 118545,
+    "mbps": 1140.1,
+    "place": "London",
+    "when": "2026-12-07"
+  },
+  "dropped": {
+    "London": 569919,
+    "Canada": 4263,
+    "Sydney": 225202104
+  }
 }

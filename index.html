@@ -488,8 +488,8 @@ footer{padding:70px 0 40px;margin-top:110px;border-top:1px solid var(--line);col
 <div class="stats">
   <div class="wrap">
     <div class="stats-in rv">
-      <div class="stat"><div class="n grad-text"><span data-count="3">0</span></div><div class="l">Guarded locations: London, Canada, Sydney</div></div>
       <div class="stat"><div class="n grad-text"><span data-count="1.05" data-decimals="2" data-suffix="M" data-rec="pps-count">0</span></div><div class="l">Packets a second in the biggest flood blocked so far, on <span data-rec="pps-place">Sydney</span></div></div>
+      <div class="stat"><div class="n grad-text"><span data-count="225.8" data-decimals="1" data-suffix="M" data-rec="drop-count">0</span></div><div class="l">Attack packets dropped by the guard so far, on all servers</div></div>
       <div class="stat"><div class="n grad-text"><span data-count="1.1" data-decimals="1" data-suffix=" Gbit/s" data-rec="mbps-count">0</span></div><div class="l">Biggest attack by size, blocked on <span data-rec="mbps-place">London</span></div></div>
       <div class="stat"><div class="n grad-text">24/7</div><div class="l">Automatic guard, checking every second</div></div>
     </div>
@@ -1048,17 +1048,20 @@ setInterval(() => {
 
 // The biggest floods blocked so far. The servers update records.json when a bigger one comes; it is never removed.
 const RECORD = {pps: {pps: 1050008, mbps: 855.2, place: "Sydney", when: "2026-12-07"},
-                mbps: {pps: 118545, mbps: 1140.1, place: "London", when: "2026-12-07"}};
+                mbps: {pps: 118545, mbps: 1140.1, place: "London", when: "2026-12-07"},
+                dropped: {London: 569919, Canada: 4263, Sydney: 225202104}};
 function showRecord(){
   const p = RECORD.pps.pps, m = RECORD.mbps.mbps;
+  const d = Object.values(RECORD.dropped || {}).reduce((a, b) => a + (+b || 0), 0);
   const pShort = p >= 1e6 ? [(p / 1e6).toFixed(2), 2, "M"] : [String(Math.round(p / 1000)), 0, "K"];
   const mShort = m >= 1000 ? [(m / 1000).toFixed(1), 1, " Gbit/s"] : [String(Math.round(m)), 0, " Mbit/s"];
+  const dShort = d >= 1e9 ? [(d / 1e9).toFixed(2), 2, "B"] : d >= 1e6 ? [(d / 1e6).toFixed(1), 1, "M"] : [String(Math.round(d / 1000)), 0, "K"];
   const set = (key, fn) => document.querySelectorAll(`[data-rec="${key}"]`).forEach(fn);
   set("pps-short", el => el.textContent = pShort[0] + pShort[2] + " packets/s");
   set("pps-full", el => el.textContent = p.toLocaleString("en-US"));
   set("pps-place", el => el.textContent = RECORD.pps.place);
   set("mbps-place", el => el.textContent = RECORD.mbps.place);
-  [["pps-count", pShort], ["mbps-count", mShort]].forEach(([key, [num, dec, suf]]) => set(key, el => {
+  [["pps-count", pShort], ["mbps-count", mShort], ["drop-count", dShort]].forEach(([key, [num, dec, suf]]) => set(key, el => {
     const counted = el.textContent !== "0";
     el.dataset.count = num; el.dataset.decimals = dec; el.dataset.suffix = suf;
     if (counted) el.textContent = num + suf;      // already counted up: just show the new figure
@@ -1068,6 +1071,7 @@ showRecord();
 fetch("records.json", {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(site => {
   if (!site) return;
   ["pps", "mbps"].forEach(k => { if (site[k] && site[k][k] > RECORD[k][k]) RECORD[k] = site[k]; });
+  Object.entries(site.dropped || {}).forEach(([place, n]) => { if (+n > (RECORD.dropped[place] || 0)) RECORD.dropped[place] = +n; });
   showRecord();
 }).catch(() => {});
 
