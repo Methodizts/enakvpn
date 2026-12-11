@@ -234,7 +234,7 @@ nav.scrolled{background:rgba(7,8,13,.78);backdrop-filter:blur(14px);border-color
 @media(max-width:760px){.loc-cards{grid-template-columns:1fr}.city .tag{display:none}}
 
 /* Plans */
-.plans{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:56px;align-items:stretch}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px;align-items:stretch}
 .plan{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 20px;display:flex;flex-direction:column;transition:transform .3s,border-color .3s}
 .plan:hover{transform:translateY(-6px);border-color:var(--line2)}
 .plan.hi{background:linear-gradient(180deg,rgba(124,92,255,.16),rgba(16,19,29,1) 55%);border-color:rgba(124,92,255,.65);box-shadow:0 30px 70px -30px rgba(124,92,255,.6)}
@@ -612,10 +612,16 @@ footer{padding:70px 0 40px;margin-top:110px;border-top:1px solid var(--line);col
       <div class="feat rv d2"><span class="ico i-blue"><svg><use href="#chart"/></svg></span><h3>Live traffic and uptime</h3><p>See which servers your games are talking to, and every location's uptime over the last 24 hours.</p></div>
       <div class="feat rv"><span class="ico i-violet"><svg><use href="#discord"/></svg></span><h3>Discord built in</h3><p>"Protected through London" on your Discord profile, and your Customer role is added automatically. No verification hassle.</p></div>
       <div class="feat rv d1"><span class="ico i-cyan"><svg><use href="#refresh"/></svg></span><h3>Updates itself</h3><p>New versions install on their own once you disconnect, and every update is signed so only real ones get in.</p></div>
-      <div class="feat rv d2"><span class="ico i-amber"><svg><use href="#bell"/></svg></span><h3>Renewal reminders</h3><p>A heads-up by DM 3 days before your key runs out. Renewing adds the time to the key you already have.</p></div>
+      <div class="feat rv d2"><span class="ico i-amber"><svg><use href="#bell"/></svg></span><h3>Renewal reminders</h3><p>A heads-up in the app and by DM before your key runs out. Renewing adds the time to the key you already have.</p></div>
       <div class="feat rv"><span class="ico i-green"><svg><use href="#lock"/></svg></span><h3>Locked to your PC</h3><p>Your key works on your PC only, so nobody can share or steal it. Got a new PC? We can move it for you.</p></div>
       <div class="feat rv d1"><span class="ico i-blue"><svg><use href="#paint"/></svg></span><h3>Make it yours</h3><p>Pick your own accent colour or match your Windows theme. Light or dark.</p></div>
       <div class="feat rv d2"><span class="ico i-red"><svg><use href="#eye"/></svg></span><h3>No traffic logs</h3><p>We never record the sites you visit, the games you play, your DNS lookups or what you send.</p></div>
+      <div class="feat rv"><span class="ico i-violet"><svg><use href="#bolt"/></svg></span><h3>Easy checkout</h3><p>Pick a plan card, follow the numbered steps, and your key appears in the app by itself.</p></div>
+      <div class="feat rv d1"><span class="ico i-cyan"><svg><use href="#refresh"/></svg></span><h3>Renew in the app</h3><p>Add time to the key you already have, with PayPal or crypto.</p></div>
+      <div class="feat rv d2"><span class="ico i-amber"><svg><use href="#bell"/></svg></span><h3>Gift a key</h3><p>Buy a key for a friend and send it to them. Your own key stays as it is.</p></div>
+      <div class="feat rv"><span class="ico i-green"><svg><use href="#discord"/></svg></span><h3>Refer a friend</h3><p>Get 7 free days each time someone buys 30 days or more with your code.</p></div>
+      <div class="feat rv d1"><span class="ico i-blue"><svg><use href="#chart"/></svg></span><h3>Your payments in one place</h3><p>See what is waiting, paid or refused, and find your gift keys again.</p></div>
+      <div class="feat rv d2"><span class="ico i-red"><svg><use href="#eye"/></svg></span><h3>Scan to pay</h3><p>Paying with crypto shows a QR code for your phone wallet.</p></div>
     </div>
   </div>
 </section>
@@ -858,17 +864,20 @@ const PLANS = [
   {name:"Monthly", price:25.00, days:30, blurb:"The everyday choice"},
   {name:"Season", price:70.00, days:90, blurb:"Three months, covered"},
   {name:"Yearly", price:165.00, days:365, blurb:"Set it and forget it", best:true},
+  {name:"Two-PC", price:24.99, days:30, pcs:2, blurb:"Two keys, one for each PC"},
+  {name:"Lifetime", price:399.00, days:36500, blurb:"Pay once, never renew"},
 ];
 const dayRate = PLANS[0].price;
 document.getElementById("planGrid").innerHTML = PLANS.map((p, i) => {
   const perDay = p.price / p.days;
-  const save = Math.round((1 - perDay / dayRate) * 100);
+  const lifetime = p.days >= 36500;
+  const save = lifetime ? 0 : Math.round((1 - perDay / dayRate) * 100);
   const [whole, cents] = p.price.toFixed(2).split(".");
   return `<div class="plan rv d${i % 4}${p.best ? " hi" : ""}" data-plan="${p.name}">
     ${p.best ? '<span class="ribbon">Best value</span>' : ""}
     <h3>${p.name}</h3>
     <div class="price"><sup>$</sup><span data-count="${whole}">0</span><span style="font-size:22px">.${cents}</span></div>
-    <div class="per">${p.days === 1 ? "for 24 hours" : `${p.days} days · $${perDay.toFixed(2)} a day`}</div>
+    <div class="per">${lifetime ? "pay once, never runs out" : p.days === 1 ? "for 24 hours" : `${p.days} days${p.pcs ? " · 2 PCs" : ""} · $${perDay.toFixed(2)} a day`}</div>
     ${save > 0 ? `<span class="save">Save ${save}%</span>` : '<span class="save" style="visibility:hidden">-</span>'}
     <ul>
       <li><svg><use href="#check"/></svg>All 3 locations</li>
