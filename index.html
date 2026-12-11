@@ -425,7 +425,7 @@ footer{padding:70px 0 40px;margin-top:110px;border-top:1px solid var(--line);col
     <a href="#top" class="logo"><img src="assets/icon.png" alt="">EnakVPN</a>
     <div class="links" id="links">
       <a href="#protection">Protection</a><a href="#features">Features</a><a href="#showcase">Showcase</a>
-      <a href="#locations">Locations</a><a href="#plans">Plans</a><a href="#payment">Payment</a><a href="#faq">FAQ</a><a href="account.html">My account</a>
+      <a href="#locations">Locations</a><a href="#plans">Plans</a><a href="#payment">Payment</a><a href="#faq">FAQ</a><a href="buy.html">Buy a key</a><a href="account.html">My account</a>
     </div>
     <a class="btn btn-primary nav-cta" href="#plans">Get protected</a>
     <button class="burger" id="burger" aria-label="Menu"><svg width="26" height="26"><use href="#menu"/></svg></button>
@@ -779,7 +779,7 @@ footer{padding:70px 0 40px;margin-top:110px;border-top:1px solid var(--line);col
           <span class="coin"><i style="background:#345d9d">Ł</i>Litecoin</span>
         </div>
         <ol class="howpay">
-          <li><span>In the app press <b>Buy a key</b>, or type <b>/buy</b> in #buy-a-key on our Discord.</span></li>
+          <li><span>Press <b>Buy a key</b> on this site or in the app, or type <b>/buy</b> in #buy-a-key on our Discord.</span></li>
           <li><span>Choose a plan and a coin, then send the exact amount shown.</span></li>
           <li><span>Your key arrives by itself: in the app, or by Discord DM.</span></li>
         </ol>
@@ -790,7 +790,7 @@ footer{padding:70px 0 40px;margin-top:110px;border-top:1px solid var(--line);col
         <h3>PayPal</h3>
         <p class="tagline">Pay with PayPal and your key arrives once PayPal confirms it.</p>
         <ol class="howpay">
-          <li><span>Type <b>/paypal</b> in #buy-a-key on our Discord, or choose PayPal in the app.</span></li>
+          <li><span>Type <b>/paypal</b> in #buy-a-key on our Discord, or choose PayPal on this site or in the app.</span></li>
           <li><span>Send the exact amount shown as <b>Friends &amp; Family</b>.</span></li>
           <li><span>Enter the <b>transaction ID</b> from your PayPal receipt. Your key arrives by DM within minutes.</span></li>
         </ol>
@@ -886,7 +886,7 @@ document.getElementById("planGrid").innerHTML = PLANS.map((p, i) => {
       <li><svg><use href="#check"/></svg>Kill switch</li>
       <li><svg><use href="#check"/></svg>${p.blurb}</li>
     </ul>
-    <a class="btn ${p.best ? "btn-primary" : "btn-ghost"}" href="${DISCORD}" target="_blank" rel="noopener">Get ${p.name}</a>
+    <a class="btn ${p.best ? "btn-primary" : "btn-ghost"}" href="buy.html?plan=${encodeURIComponent(p.name)}">Get ${p.name}</a>
   </div>`;
 }).join("");
 
@@ -1046,7 +1046,7 @@ setInterval(() => {
       <div class="eyebrow" style="justify-content:center">Your match</div>
       <div class="big grad-text">${plan.name} · $${plan.price.toFixed(2)}</div>
       <p>${plan.days === 1 ? "24 hours" : plan.days + " days"} of protection, connecting through ${where}.${yearly} ${deviceTip}</p>
-      <div class="hero-ctas"><a class="btn btn-primary" href="${DISCORD}" target="_blank" rel="noopener"><svg><use href="#shield"/></svg>Get ${plan.name}</a>
+      <div class="hero-ctas"><a class="btn btn-primary" href="buy.html?plan=${encodeURIComponent(plan.name)}"><svg><use href="#shield"/></svg>Get ${plan.name}</a>
       <a class="btn btn-ghost" href="#planGrid" id="seePlan">See all plans</a></div>
       <button class="qback" id="qagain">↺ Start again</button>`;
     show(3);

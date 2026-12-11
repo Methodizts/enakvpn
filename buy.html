@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buy a key · EnakVPN</title>
+<meta name="description" content="Buy an EnakVPN key with PayPal or crypto and download the app.">
+<meta name="theme-color" content="#07080d">
+<link rel="icon" href="assets/icon.png">
+<style>
+:root{
+  --bg:#07080d; --card:#10131d; --card2:#151926; --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.12);
+  --text:#e9ebf3; --muted:#9aa1b6; --dim:#6b7188;
+  --violet:#7c5cff; --blue:#6f8cff; --cyan:#37d6ff; --red:#ed4245; --green:#57f287; --amber:#faa61a;
+  --grad:linear-gradient(135deg,#7c5cff 0%,#6f8cff 45%,#37d6ff 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(600px 380px at 20% 0%,rgba(124,92,255,.22),transparent 70%),radial-gradient(520px 340px at 85% 10%,rgba(55,214,255,.12),transparent 70%);pointer-events:none}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px;position:relative}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
+.logo img{width:30px;height:30px}
+.back{color:var(--muted);font-size:14.5px}.back:hover{color:var(--text)}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.12;letter-spacing:-.02em;margin:36px 0 10px}
+.lead{color:var(--muted);font-size:17px;margin-bottom:28px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 20px;border-radius:12px;font:600 15px inherit;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s,opacity .2s;color:var(--text)}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 30px -8px rgba(124,92,255,.65)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.04);border-color:var(--line2)}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.btn:disabled{opacity:.55;cursor:default;transform:none}
+.btn svg{width:18px;height:18px}
+label.small{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.keyrow{display:flex;gap:10px}
+.field{flex:1;display:flex;align-items:center;background:#0a0c14;border:1px solid var(--line2);border-radius:12px;transition:border-color .2s}
+.field:focus-within{border-color:rgba(124,92,255,.7)}
+.field input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font:600 16px ui-monospace,Consolas,monospace;letter-spacing:.06em;padding:13px 14px;text-transform:uppercase}
+.field input::placeholder{color:var(--dim);letter-spacing:.06em}
+.eye{background:none;border:0;color:var(--dim);cursor:pointer;padding:0 12px;display:flex}.eye:hover{color:var(--text)}
+.eye svg{width:20px;height:20px}
+.opts{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--muted)}
+.opts label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.opts input{accent-color:var(--violet);width:16px;height:16px}
+.msg{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:14.5px;display:none}
+.msg.show{display:block}
+.msg.err{background:rgba(237,66,69,.09);border:1px solid rgba(237,66,69,.35);color:#ffb3b4}
+.msg.info{background:rgba(111,140,255,.08);border:1px solid rgba(111,140,255,.3);color:#c6d0ff}
+#result{display:none;margin-top:22px}
+#result.show{display:block;animation:up .45s ease}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:99px;font-weight:700;font-size:14px}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.b-active{background:rgba(87,242,135,.12);color:var(--green)}
+.b-expired{background:rgba(237,66,69,.12);color:#ff6b6e}
+.b-paused{background:rgba(250,166,26,.12);color:var(--amber)}
+.b-revoked{background:rgba(237,66,69,.12);color:#ff6b6e}
+.keyshow{font:600 14px ui-monospace,Consolas,monospace;color:var(--dim);margin-top:8px;letter-spacing:.05em}
+.big{display:flex;align-items:baseline;gap:10px;margin:18px 0 4px}
+.big b{font-size:64px;line-height:1;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.big span{color:var(--muted);font-size:18px}
+.count{font-variant-numeric:tabular-nums;color:var(--muted);font-size:15px}
+.count em{font-style:normal;color:var(--text);font-weight:700}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden;margin:16px 0 6px}
+.bar i{display:block;height:100%;background:var(--grad);border-radius:99px;transition:width 1s ease}
+.bar.low i{background:linear-gradient(90deg,#faa61a,#ed4245)}
+.sub{font-size:13.5px;color:var(--dim)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.keyrow{flex-direction:column}.big b{font-size:52px}}
+h3{font-size:16px;margin-bottom:12px;display:flex;align-items:center;gap:9px}
+h3 svg{width:18px;height:18px;color:var(--cyan)}
+.loc{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.025);border:1px solid var(--line);margin-bottom:8px}
+.loc:last-child{margin-bottom:0}
+.flag{width:30px;height:20px;border-radius:4px;flex:none;overflow:hidden}
+.loc b{flex:1;font-size:15px}
+.loc .ms{font-weight:700;font-variant-numeric:tabular-nums;font-size:14.5px}
+.loc.off{opacity:.45}.loc.off .ms{font-weight:500;color:var(--dim);font-size:13px}
+.good{color:var(--green)}.ok{color:var(--amber)}.bad{color:#ff6b6e}.wait{color:var(--dim)}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row:last-child{border-bottom:0}
+.row span{color:var(--muted);flex:1}
+.row b{font-weight:600;text-align:right}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.steps{counter-reset:s;list-style:none}
+.steps li{counter-increment:s;display:flex;gap:12px;padding:7px 0;color:var(--muted);font-size:15px}
+.steps li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:rgba(124,92,255,.18);color:#c9bcff;font:700 13px/24px inherit;text-align:center}
+.steps b{color:var(--text)}
+.note{display:flex;gap:10px;align-items:flex-start;margin:22px 0 60px;color:var(--dim);font-size:13.5px}
+.note svg{width:16px;height:16px;flex:none;margin-top:3px}
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.alert{margin-top:16px;padding:12px 14px;border-radius:12px;font-size:14.5px}
+.alert.warn{background:rgba(250,166,26,.08);border:1px solid rgba(250,166,26,.3);color:#ffd894}
+.alert.bad{background:rgba(237,66,69,.08);border:1px solid rgba(237,66,69,.3);color:#ffb3b4}
+
+.card{margin-bottom:14px}
+.step{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:14px}
+.step i{font-style:normal;width:26px;height:26px;border-radius:8px;background:var(--violet);display:grid;place-items:center;font-size:14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;width:100%;padding:13px 15px;border-radius:13px;background:rgba(255,255,255,.025);border:1px solid var(--line2);color:var(--text);cursor:pointer;font:inherit}
+.pick b{display:block}.pick small{display:block;color:var(--muted);font-size:13px}
+.pick strong{font-size:20px}
+.pick.on{border-color:var(--violet);background:rgba(124,92,255,.14);box-shadow:0 0 0 1px var(--violet) inset}
+.tag{font-size:10.5px;font-weight:800;color:var(--cyan);letter-spacing:.06em;margin-left:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two .pick{justify-content:center;font-weight:700}
+input.text,select{width:100%;background:#0a0c14;border:1px solid var(--line2);border-radius:12px;color:var(--text);padding:13px 14px;font:600 15px ui-monospace,Consolas,monospace}
+.value{display:flex;gap:10px;align-items:center;margin:8px 0}
+.value code{flex:1;min-width:0;overflow-wrap:anywhere;background:#0a0c14;border-radius:10px;padding:11px 13px;font:600 15px ui-monospace,Consolas,monospace;color:#c9bcff}
+.value span{width:96px;color:var(--muted);font-size:14px;flex:none}
+details{margin-top:14px;color:var(--muted)}summary{cursor:pointer;color:#c9bcff}
+details label{display:block;margin:12px 0 6px;font-size:14px}
+.wide{width:100%;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:620px){.cards,.two{grid-template-columns:1fr}.value{flex-wrap:wrap}.value span{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a href="index.html" class="logo"><img src="assets/icon.png" alt="">EnakVPN</a>
+    <a class="back" href="index.html">← Back to the site</a>
+  </nav>
+
+  <h1>Get your <span class="grad-text">key</span></h1>
+  <p class="lead">Pay with PayPal or crypto. Once your payment is confirmed, your key and the download appear right here.</p>
+
+  <div id="shop" hidden>
+    <div class="card">
+      <div class="step"><i>1</i>Choose your plan</div>
+      <div class="cards" id="plans"></div>
+    </div>
+    <div class="card">
+      <div class="step"><i>2</i>How do you want to pay?</div>
+      <div class="two">
+        <button type="button" class="pick" id="mPaypal">PayPal</button>
+        <button type="button" class="pick" id="mCrypto">Crypto</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="step"><i>3</i><span id="payTitle">Pay</span></div>
+      <div id="paypal">
+        <div class="value"><span>Send exactly</span><code id="ppAmount"></code><button type="button" class="btn btn-ghost" data-copy="ppAmount">Copy</button></div>
+        <div class="value"><span>To</span><code id="ppAddress"></code><button type="button" class="btn btn-ghost" data-copy="ppAddress">Copy</button></div>
+        <div class="alert warn">Choose <b>Friends and Family</b>. Goods and Services payments get no key.</div>
+        <p style="margin:14px 0 8px">Then paste the Transaction ID from your PayPal receipt (17 letters and numbers):</p>
+        <input class="text" id="txn" maxlength="24" autocomplete="off" aria-label="PayPal Transaction ID">
+      </div>
+      <div id="crypto" hidden>
+        <p style="margin-bottom:8px">Choose your coin:</p>
+        <select id="coin" aria-label="Coin"></select>
+      </div>
+      <details>
+        <summary>Have a referral code, or adding time to a key you own?</summary>
+        <label for="referral">Friend's referral code (counts on 30 days or more)</label>
+        <input class="text" id="referral" maxlength="20" autocomplete="off">
+        <label for="renew">Your current key (leave empty to get a new one)</label>
+        <input class="text" id="renew" maxlength="40" autocomplete="off">
+      </details>
+      <button type="button" class="btn btn-primary wide" id="go"></button>
+    </div>
+  </div>
+
+  <div id="waiting" class="card" hidden>
+    <div class="step"><i>…</i>Waiting for your payment</div>
+    <div id="send" hidden>
+      <div class="value"><span>Send exactly</span><code id="cAmount"></code><button type="button" class="btn btn-ghost" data-copy="cAmount">Copy</button></div>
+      <div class="value"><span>To</span><code id="cAddress"></code><button type="button" class="btn btn-ghost" data-copy="cAddress">Copy</button></div>
+      <a class="btn btn-ghost" id="wallet">Open in my wallet</a>
+      <div class="alert warn">Send the exact amount on the network shown. Anything else cannot be matched to your order.</div>
+    </div>
+    <p id="waitWords" style="margin-top:12px;color:var(--muted)"></p>
+    <button type="button" class="btn btn-ghost wide" id="cancel">Start again</button>
+  </div>
+
+  <div id="done" class="card" hidden>
+    <div class="step"><i>✓</i><span id="doneTitle">Payment confirmed</span></div>
+    <div id="keys"></div>
+    <div class="alert warn" id="saveIt">Copy your key and keep it somewhere safe.</div>
+    <a class="btn btn-primary wide" id="download">Download EnakVPN for Windows</a>
+    <ol class="steps" style="margin-top:14px">
+      <li><span><b>Open the download</b> and allow it to run.</span></li>
+      <li><span><b>Paste your key</b> into the app.</span></li>
+      <li><span><b>Press connect</b>, and you're protected.</span></li>
+    </ol>
+    <button type="button" class="btn btn-ghost wide" id="again">Buy another key</button>
+  </div>
+
+  <div class="msg err" id="msg"></div>
+  <div class="note"><span>Need help? Open a ticket on our <a href="https://discord.gg/WjhGEk3GKt" target="_blank" rel="noopener"><b>Discord</b></a>.</span></div>
+</div>
+
+<script>
+(() => {
+  const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const API = LOCAL ? "/shop" : "https://51.77.226.195/shop";
+  const SAVED = "enak-order", LIFETIME = 36500;
+  const COINS = {BTC: "Bitcoin (BTC)", LTC: "Litecoin (LTC)", ETH: "Ethereum (ETH)", USDT: "USDT on Tron (TRC-20)"};
+  const $ = id => document.getElementById(id);
+  let info = null, picked = 0, method = "paypal", order = null, timer = 0;
+
+  const store = value => { try { value ? localStorage.setItem(SAVED, JSON.stringify(value)) : localStorage.removeItem(SAVED); } catch (e) {} };
+  const stored = () => { try { return JSON.parse(localStorage.getItem(SAVED)); } catch (e) { return null; } };
+  const say = words => { $("msg").textContent = words || ""; $("msg").classList.toggle("show", !!words); };
+  const show = which => ["shop", "waiting", "done"].forEach(id => $(id).hidden = id !== which);
+
+  async function call(route, body) {
+    const reply = await fetch(API + route, body ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)} : {});
+    const data = await reply.json();
+    if (!reply.ok) throw new Error(data.error || "Something went wrong. Please try again.");
+    return data;
+  }
+
+  function drawPlans() {
+    const daily = info.plans.map(p => p.days < LIFETIME ? p.price / p.days / (p.pcs || 1) : null);
+    const best = Math.min(...daily.filter((d, i) => d !== null && (info.plans[i].pcs || 1) === 1));
+    $("plans").replaceChildren(...info.plans.map((p, i) => {
+      const life = p.days >= LIFETIME, card = document.createElement("button");
+      card.type = "button";
+      card.className = "pick" + (i === picked ? " on" : "");
+      const left = document.createElement("span"), name = document.createElement("b"), small = document.createElement("small"), price = document.createElement("strong");
+      name.textContent = p.name;
+      const badge = life ? "PAY ONCE" : daily[i] === best && (p.pcs || 1) === 1 ? "BEST VALUE" : "";
+      if (badge) { const tag = document.createElement("span"); tag.className = "tag"; tag.textContent = badge; name.append(tag); }
+      small.textContent = life ? "Never runs out" : `${p.days} day${p.days === 1 ? "" : "s"}` + (p.pcs > 1 ? ` · ${p.pcs} PCs` : "") + (p.days > 1 ? ` · $${(p.price / p.days).toFixed(2)} a day` : "");
+      price.textContent = "$" + p.price;
+      left.append(name, small);
+      card.append(left, price);
+      card.onclick = () => { picked = i; drawPlans(); drawPay(); };
+      return card;
+    }));
+  }
+
+  function drawPay() {
+    const paypal = method === "paypal";
+    $("mPaypal").classList.toggle("on", paypal);
+    $("mCrypto").classList.toggle("on", !paypal);
+    $("paypal").hidden = !paypal;
+    $("crypto").hidden = paypal;
+    $("payTitle").textContent = paypal ? "Send the money in PayPal" : "Pay with crypto";
+    $("go").textContent = paypal ? "I've paid, get my key" : "Show me where to send it";
+    $("ppAmount").textContent = info.plans[picked].price + " USD";
+    $("ppAddress").textContent = info.paypal.address || "";
+    const coins = info.plans[picked].coins || [];
+    if ($("coin").options.length !== coins.length) $("coin").replaceChildren(...coins.map(c => new Option(COINS[c] || c, c)));
+  }
+
+  function walletLink(o) {
+    if (o.coin === "BTC") return `bitcoin:${o.address}?amount=${o.amount}`;
+    if (o.coin === "LTC") return `litecoin:${o.address}?amount=${o.amount}`;
+    if (o.coin === "ETH") {
+      const [whole, part = ""] = String(o.amount).split(".");
+      return `ethereum:${o.address}?value=${BigInt(whole + part.padEnd(18, "0").slice(0, 18))}`;
+    }
+    return "";
+  }
+
+  function wait() {
+    show("waiting");
+    const crypto = !!order.address;
+    $("send").hidden = !crypto;
+    if (crypto) {
+      $("cAmount").textContent = order.amount;
+      $("cAddress").textContent = order.address;
+      const link = walletLink(order);
+      $("wallet").hidden = !link;
+      if (link) $("wallet").href = link;
+      $("waitWords").textContent = `Network: ${order.network}. Your key appears here once the payment arrives. Keep this page open, or come back to it later on this device.`;
+    } else {
+      $("waitWords").textContent = "PayPal payments are usually confirmed within a few minutes. Keep this page open, or come back to it later on this device.";
+    }
+    check();
+  }
+
+  async function check() {
+    clearTimeout(timer);
+    if (!order) return;
+    const mine = order.id;
+    try {
+      const found = await call("/check", {id: mine});
+      if (!order || order.id !== mine) return;
+      say("");
+      if (found.paid) return finished(found);
+      if (found.rejected || found.open === false) {
+        order = null; store(null); show("shop");
+        return say(found.rejected || "We could not find that payment in time. If you did pay, open a ticket on Discord with your transaction ID.");
+      }
+    } catch (error) {
+      if (/Unknown order/.test(error.message)) { order = null; store(null); return show("shop"); }
+    }
+    timer = setTimeout(check, 10000);
+  }
+
+  function finished(found) {
+    show("done");
+    $("doneTitle").textContent = found.renewed ? "Payment confirmed. The time was added to your key." : "Payment confirmed";
+    $("saveIt").hidden = !!found.renewed;
+    const keys = found.renewed ? [] : [found.key, found.key2].filter(Boolean);
+    $("keys").replaceChildren(...keys.map((key, i) => {
+      const row = document.createElement("div"), label = document.createElement("span"), code = document.createElement("code"), button = document.createElement("button");
+      row.className = "value";
+      label.textContent = keys.length > 1 ? `PC ${i + 1} key` : "Your key";
+      code.textContent = key;
+      button.type = "button"; button.className = "btn btn-ghost"; button.textContent = "Copy";
+      button.onclick = () => navigator.clipboard.writeText(key).then(() => button.textContent = "Copied");
+      row.append(label, code, button);
+      return row;
+    }));
+    $("download").href = API + "/download?order=" + encodeURIComponent(order.id);
+  }
+
+  async function buy() {
+    say("");
+    const txn = $("txn").value.replace(/[\s-]/g, "");
+    if (method === "paypal" && txn.length !== 17) return say("A PayPal Transaction ID is 17 letters and numbers.");
+    $("go").disabled = true;
+    try {
+      order = await call("/order", {method, plan: info.plans[picked].name, coin: $("coin").value, txn,
+        referral: $("referral").value.trim(), renew: $("renew").value.trim()});
+      store(order);
+      wait();
+    } catch (error) {
+      say(error.message);
+    }
+    $("go").disabled = false;
+  }
+
+  document.querySelectorAll("[data-copy]").forEach(b => b.onclick = () =>
+    navigator.clipboard.writeText($(b.dataset.copy).textContent.replace(" USD", "")).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1500); }));
+  $("mPaypal").onclick = () => { method = "paypal"; drawPay(); };
+  $("mCrypto").onclick = () => { method = "crypto"; drawPay(); };
+  $("go").onclick = buy;
+  const restart = () => { clearTimeout(timer); order = null; store(null); say(""); $("txn").value = ""; show("shop"); };
+  $("cancel").onclick = () => { if (confirm("Start again? If you already paid for this order, stay on this page instead.")) restart(); };
+  $("again").onclick = () => { if (confirm("Have you saved your key?")) restart(); };
+
+  call("/info").then(found => {
+    info = found;
+    if (!info.plans.length) throw new Error("Buying is not switched on right now. Please use our Discord.");
+    const wanted = new URLSearchParams(location.search).get("plan");
+    picked = Math.max(0, info.plans.findIndex(p => p.name === (wanted || "Monthly")));
+    if (!info.paypal.enabled) { method = "crypto"; $("mPaypal").hidden = true; }
+    drawPlans(); drawPay();
+    order = stored();
+    order ? wait() : show("shop");
+  }).catch(error => say(/fetch/i.test(error.message) ? "The shop could not be reached. Please try again soon, or buy through our Discord." : error.message));
+})();
+</script>
+</body>
+</html>
