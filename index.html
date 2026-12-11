@@ -855,9 +855,9 @@ const DISCORD = "https://discord.gg/WjhGEk3GKt";
 const PLANS = [
   {name:"Day Pass", price:2.99, days:1, blurb:"Try it out, or cover one big night"},
   {name:"Weekly", price:6.99, days:7, blurb:"A full week of protection"},
-  {name:"Monthly", price:14.99, days:30, blurb:"The everyday choice"},
-  {name:"Season", price:34.99, days:90, blurb:"Three months, covered", best:true},
-  {name:"Yearly", price:165.00, days:365, blurb:"Set it and forget it"},
+  {name:"Monthly", price:25.00, days:30, blurb:"The everyday choice"},
+  {name:"Season", price:70.00, days:90, blurb:"Three months, covered"},
+  {name:"Yearly", price:165.00, days:365, blurb:"Set it and forget it", best:true},
 ];
 const dayRate = PLANS[0].price;
 document.getElementById("planGrid").innerHTML = PLANS.map((p, i) => {
