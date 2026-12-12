@@ -170,6 +170,7 @@ details label{display:block;margin:12px 0 6px;font-size:14px}
     <div id="send" hidden>
       <div class="value"><span>Send exactly</span><code id="cAmount"></code><button type="button" class="btn btn-ghost" data-copy="cAmount">Copy</button></div>
       <div class="value"><span>To</span><code id="cAddress"></code><button type="button" class="btn btn-ghost" data-copy="cAddress">Copy</button></div>
+      <img id="cQr" alt="Scan with your phone wallet" style="display:block;margin:14px auto;width:200px;height:200px;border-radius:12px;background:#fff;padding:10px">
       <a class="btn btn-ghost" id="wallet">Open in my wallet</a>
       <div class="alert warn">Send the exact amount on the network shown. Anything else cannot be matched to your order.</div>
     </div>
@@ -199,7 +200,12 @@ details label{display:block;margin:12px 0 6px;font-size:14px}
   const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   const API = LOCAL ? "/shop" : "https://51.77.226.195/shop";
   const SAVED = "enak-order", LIFETIME = 36500;
-  const COINS = {BTC: "Bitcoin (BTC)", LTC: "Litecoin (LTC)", ETH: "Ethereum (ETH)", USDT: "USDT on Tron (TRC-20)"};
+  const COINS = {BTC: "Bitcoin (BTC)", LTC: "Litecoin (LTC)", ETH: "Ethereum (ETH)", USDT: "USDT on Tron (TRC-20)",
+    TRX: "Tron (TRX)", DOGE: "Dogecoin (DOGE)", SOL: "Solana (SOL)", XRP: "XRP (XRP)",
+    USDC: "USDC on Ethereum (ERC-20)", USDTERC20: "USDT on Ethereum (ERC-20)"};
+  const ADDRESS_ONLY = ["USDT", "TRX", "XRP"];   // coins with no QR link every wallet agrees on
+  const TOKEN_CONTRACTS = {USDC: "0xA0b86991c6218b36c1D19D4a2e9Eb0cE3606eB48", USDTERC20: "0xdAC17F958D2ee523a2206206994597C13D831ec7"};
+  const wholeUnits = (amount, decimals) => { const [whole, part = ""] = String(amount).split("."); return BigInt(whole + part.padEnd(decimals, "0").slice(0, decimals)); };
   const $ = id => document.getElementById(id);
   let info = null, picked = 0, method = "paypal", order = null, timer = 0;
 
@@ -252,10 +258,10 @@ details label{display:block;margin:12px 0 6px;font-size:14px}
   function walletLink(o) {
     if (o.coin === "BTC") return `bitcoin:${o.address}?amount=${o.amount}`;
     if (o.coin === "LTC") return `litecoin:${o.address}?amount=${o.amount}`;
-    if (o.coin === "ETH") {
-      const [whole, part = ""] = String(o.amount).split(".");
-      return `ethereum:${o.address}?value=${BigInt(whole + part.padEnd(18, "0").slice(0, 18))}`;
-    }
+    if (o.coin === "DOGE") return `dogecoin:${o.address}?amount=${o.amount}`;
+    if (o.coin === "SOL") return `solana:${o.address}?amount=${o.amount}`;      // the Solana Pay format
+    if (o.coin === "ETH") return `ethereum:${o.address}?value=${wholeUnits(o.amount, 18)}`;
+    if (o.coin in TOKEN_CONTRACTS) return `ethereum:${TOKEN_CONTRACTS[o.coin]}/transfer?address=${o.address}&uint256=${wholeUnits(o.amount, 6)}`;
     return "";
   }
 
@@ -267,6 +273,8 @@ details label{display:block;margin:12px 0 6px;font-size:14px}
       $("cAmount").textContent = order.amount;
       $("cAddress").textContent = order.address;
       const link = walletLink(order);
+      const code = link || order.address;
+      $("cQr").src = API + "/qr?text=" + encodeURIComponent(code);
       $("wallet").hidden = !link;
       if (link) $("wallet").href = link;
       $("waitWords").textContent = `Network: ${order.network}. Your key appears here once the payment arrives. Keep this page open, or come back to it later on this device.`;
